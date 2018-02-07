@@ -1,4 +1,4 @@
-*2018-02-07 10:15* Researched SoC boards yesterday, rediscovered nVidia Jetson TX2, but it is 500 USD, and need extensive ports as well. Then I found Intel Joule, a very powerful RPi.
+_2018-02-07 10:15_ Researched SoC boards yesterday, rediscovered nVidia Jetson TX2, but it is 500 USD, and need extensive ports as well. Then I found Intel Joule, a very powerful RPi.
 
 I decided to move from Lumos to Mayday. My head is on hexapods. Instead of a lamp, just do the first leg! I will still use the cheap servos to test, even build the entire robot. They will break, not the expensive ones. When the robot has been field tested, then I can add the good servos. I can still test movements, especially with touch sensor on the foot. see if it can step until it has a certain torque or foot preassure. I want to draw the robot in 3d, to work on the design, and to have it in rvis and gazebo. 
 TODO: Draw robot in 3d
