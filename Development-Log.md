@@ -1,3 +1,16 @@
+**2018-02-09 23:00** I researched the MIT cheeta, found a great paper, but I need to buy it to read it. It is on mechanical design principles for the cheeta robot, which is all about energy optimization. A big energy water was limb inertia, thus they removed the wrist motor, simply coupled tibian and foot bone, with a flexible tendon, essentially a spring. Maybe a spring in the foot would be a good Idea?. And they added coaxial motors for hip and knee motors, with a stiff tendon to move kneejoint from the hip joint position, getting very low weight limbs. 
+
+I also reserched continus fiber fillament 3d printing from markforged, with is the real deal. They Print compoisit parts, and sell printers, with print services available in germany. Dope. Combination of nylon and actual carbon fiber. 10 time the strength and stiffness. at least. 
+Idea:
+- Tendon driven tibia, use tibia dosal spike, use coaxial servos at tarsus.  
+- Tendon spring in foot. 
+- Use embedded Nuts in 3d printing cavities, to screw into directly.
+- print using 3dhub carbon fiber service in germany. Or Do titanium in Teknologisk institut.
+- User hex structure inside features to reduce weight. 
+
+  
+
+
 **2018-02-09 10:00** Started 3d drawing yesterday. cm9.04 and base plate. Spent most time just figureing out Fusion 360. Had problems with the hole tool and sketching, but figured it out. I decided to do the two level thorax design, with flat  plates. Simply for simplicty. Stiffness should be good, since the pillars are bolted dynamixels. Should just be plastic. I do want some 3d shape ideally though. I wan't to just build simple blocky legs, to get the general assembly. Then each part can be modified, optimized. I want the servos to be encapsulated. I wan't the femur and tibian both to be 2->1, for a more organic look and for weight optimization of the tibia, not having to move itself. The Tibia can be extremely light weight and accelerate inprohibited. The downside is that I cannot do the exteded shield like design of Dimitri. I can, with the extension design, however, with top spike, 180 is the maximum, so L movements of the leg will be impossible, but who needs it. Hum,am legs cand to more than 180 either. I want the bone-like membrane shield extrusions on the legs. African shield like. 
 
 **2018-02-07 10:15** Researched SoC boards yesterday, rediscovered nVidia Jetson TX2, but it is 500 USD, and need extensive ports as well. Then I found Intel Joule, a very powerful RPi.
