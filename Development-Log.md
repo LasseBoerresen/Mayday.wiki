@@ -1,4 +1,4 @@
-**2018-02-12 23:30** I have been messing with Fusion 360 sculpture sinc 1800. I finally got the form I want. That bony structure. Firs step was to undestand that a speheres points needed to be welded. Thereafter that the shape is simply defined by its points. Or is it. Scaling edges gives special curvature. 
+**2018-02-12 23:30** I have been messing with Fusion 360 sculpture sinc 1800. I finally got the form I want. That bony structure. Firs step was to undestand that a speheres points needed to be welded. Thereafter that the shape is simply defined by its points. Or is it. Scaling edges gives special curvature. Getting an edge on the edge of the "wings", kept it the right shape. I like the spine on both sides. Gives it a stronger look. But a flat underside could be nice too. A simpler look. 
 
 Idea:
 - Built tibia bracket into wings of dorsal part. 
