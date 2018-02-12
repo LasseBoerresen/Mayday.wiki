@@ -1,3 +1,9 @@
+**2018-02-12 23:30** I have been messing with Fusion 360 sculpture sinc 1800. I finally got the form I want. That bony structure. Firs step was to undestand that a speheres points needed to be welded. Thereafter that the shape is simply defined by its points. Or is it. Scaling edges gives special curvature. 
+
+Idea:
+- Built tibia bracket into wings of dorsal part. 
+
+
 **2018-02-12 09:20** I messed around with Fusion, watched tutorials for sculpt (Designing the Fusion F logo and a hose handle), extruding my tibia, trying to loft it, with ok results, but loft seems rather linear. I could design a curve, perpendicular, for the sweeep to follow. I don't know how to make it taper into a soft point though. Maybe in the patch environment. Using scupture mode, could make sense, since the design is mostly 
 for aesthetic purpose. However, I find it hard to get it to do what I want, at least by using the built in shapes, like a cylinder or a box. Maybe I need the faces. Or maybe I should use the points more. Move them to where I want them. By defining intermediary points, that should not move, like the curve at the bottom of the Fusion F, I could get the curves I want. As they say, KISS, if I want a curve at a point, use a single edge. Each edge can actually be configured in terms of sharpness like a spline point. One important feature as well, is the ability co combine shapes. If I design an organic tibia, I can cut the rotational Cylinder from it. And add the mount bracket. The mount bracket should look organic as well. At least in the way it connects to the tibia. Use fillet to get that seam smooth. 
 
