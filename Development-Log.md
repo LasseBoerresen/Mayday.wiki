@@ -1,7 +1,7 @@
 **2018-02-12 23:30** I have been messing with Fusion 360 sculpture sinc 1800. I finally got the form I want. That bony structure. Firs step was to undestand that a speheres points needed to be welded. Thereafter that the shape is simply defined by its points. Or is it. Scaling edges gives special curvature. Getting an edge on the edge of the "wings", kept it the right shape. I like the spine on both sides. Gives it a stronger look. But a flat underside could be nice too. A simpler look. 
 
 Idea:
-- Built tibia bracket into wings of dorsal part. 
+- Built tibia bracket into wings of dorsal part. But should it go out, then in then down, or simply out down? How should those edges exist in the sculpt? I guess I should add extra, not start with symmetric ones all over the sphere. 
 
 
 **2018-02-12 09:20** I messed around with Fusion, watched tutorials for sculpt (Designing the Fusion F logo and a hose handle), extruding my tibia, trying to loft it, with ok results, but loft seems rather linear. I could design a curve, perpendicular, for the sweeep to follow. I don't know how to make it taper into a soft point though. Maybe in the patch environment. Using scupture mode, could make sense, since the design is mostly 
