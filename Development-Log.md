@@ -1,7 +1,18 @@
+**2018-02-12 09:20** I messed around with Fusion, watched tutorials for sculpt (Designing the Fusion F logo and a hose handle), extruding my tibia, trying to loft it, with ok results, but loft seems rather linear. I could design a curve, perpendicular, for the sweeep to follow. I don't know how to make it taper into a soft point though. Maybe in the patch environment. Using scupture mode, could make sense, since the design is mostly 
+for aesthetic purpose. However, I find it hard to get it to do what I want, at least by using the built in shapes, like a cylinder or a box. Maybe I need the faces. Or maybe I should use the points more. Move them to where I want them. By defining intermediary points, that should not move, like the curve at the bottom of the Fusion F, I could get the curves I want. As they say, KISS, if I want a curve at a point, use a single edge. Each edge can actually be configured in terms of sharpness like a spline point. One important feature as well, is the ability co combine shapes. If I design an organic tibia, I can cut the rotational Cylinder from it. And add the mount bracket. The mount bracket should look organic as well. At least in the way it connects to the tibia. Use fillet to get that seam smooth. 
+
+Idea:
+- Make tibia hollow, or with hollow tube, for connecting feet sensors. Power could come from dynamixels. Data could be TTL/R485, but this is overcomplicating it at firs. Simply running two wires to the cm904 is not so bad. 
+- Yes it is as hexapod, but it is also a quadropod with two manipulators. 
+
+I should just go ahead and order my 3 motors. I want to print to them. I want to code to them. I need extra cables and different connectors on cm9.04. 
+
+
 **2018-02-11 15:30** I spent a long time on the markforged blog, they have great articles about 3d printing. Especially one bout head set thread inserts or embedded nuts. Not really something for now, but maybe I can request it through 3dhubs. 
 
 Idea:
 - Cast cat polyurethane(known from skate wheels) on tibia tips, to get great grib and not sound. Could be "overprinted", that is printed around a part placed in the printer.   
+
 
 **2018-02-11 13:15** Drawing the tibia, wanting to mount 'around' the servo, however, I will keep it simple for now. Found mounting diagrams, how to screw into dynamixel x430 here: http://www.robotis.us/x-series/. Basically all holes on outer side and servo horns are threaded. Still not sure about XL430 servo horn. Problems with CFF printing 3mm minimum, it is ok for servo horn fork (ring would probably be stronger, but harder to mount), but what about screw holes then. If they are not printed, but simply drilled, yes the strengths of fibres will be compromized, but not much, and the entire piece will be much stronger itself. 
 
