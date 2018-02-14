@@ -1,3 +1,12 @@
+**2018-02-14 22:16 UTC+1** I just talked to dad. He helped me be more certain about structural strength. 
+
+Idea:
+- Vary material thickness depending on required strength. Yes, my profile is wider than tall, when I need the opposite, but aesthetics makes me want to have it wide. So I just decrease the material thickness in the sides. 
+- Fill inside with polyurethane foam, closed cells for stiffness. 
+- Adding fiber glass tape or single strand weaving on the outerside solves the mould shell assembling problem, but it will increase the size of shape. 
+- Use foam tips for feet, to keep weight down, but still dampen sound and maximize friction.    
+
+
 **2018-02-14 14:15 UTC+1** I Have a hard time not thinking about fiber constructing tibia and femur. I should consult dad. I am wondering how strength works. Is a cylindrical shell the strongest in x-y bending? Should it be wider if I only care about y bending? What does sandwiching do? Do I need a lattice inside? To keep surfaces from deforming? What I am saying, is that I would have a taller, rather than wide leg, to not bend in y axis. I want the surface look though. Anyway, the tibia never breaks. Coxa takes the biggest strain. Or does it? It needs to move the biggest inertia when accelerating the leg. Or when applying force to the leg. I am a bit unsure. I should draw the force diagram. 
 
 I still want to 3d print the prototypes. I have to try the ones at fablab. Just to practise, see what I want to buy. If I wan't to buy. I could test on fablab, then send final version to 3dHubs or 3dprinthuset. I am wondering how to best do fiberglass tibia, to get a smooth surface finish, it should have a negative mould, one for underside with downward wings, one for topside, each convex for removal. But how are they seamlessly combined? How do we make zoom8s? 
