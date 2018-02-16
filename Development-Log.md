@@ -6,6 +6,10 @@ Todo:
 - Angle front and hind legs more out to side. 
 - Do body as sandwich design. 
 
+Idea:
+- fiberglass components are end level design features. To begin with, prusa pla printing is fine, then 3d print huset finer print in nylon or something. Perfect design by prototyping first. 
+
+
 **2018-02-15 10:25 UTC+1** Spent all evening and all night until 04:00 modelling the tibia and femur. A tutorial on youtube showed me that holding alt in sculpt environment extrudes a profile, making it much more obvious how to sculpt complex shapes using rectangular faces. I am still not really happy with the tibia. It is too complex maybe. And the femur, I need to rework it. Maybe a more simple curve. Maybe not having the center line. Maybe each bracket should not be height-symmetrical, but give a more shell like appearance. Maybe I should revisit the flat-end design, piston looking, bolted to bottom of dynamixel. I want concealment ...
 
 Idea:
