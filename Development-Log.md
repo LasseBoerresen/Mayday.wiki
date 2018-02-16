@@ -1,4 +1,16 @@
-**2018-02-16 10:05 Spent last night at FabLab NV, tweaking the leg design. Ended up with an assebled leg, with mockup body. I added u-indentation in tibia, for mounting on xm430, though I do not need it for xl430, i should remove it again, for strength in the plastic. I ended up with using mirrored I-type design for femur and coxa. Transversal rigidity should be fine when bolted to xl43. though mostly only two mount holes are used, 3 would be better, but with close surface contact on each side of the mounting holes  and suffucient bolt tension, warp should be negligible. 
+**2018-02-16 10:05** Just showed my robot at work, did a render. I have the feeling it is too aggressive. Maybe I should round off the dorsal fin, round the toe for polyurethane pad. Remove spine? I like how femur and tibian fits together, both curve and bracket, Maybe I can make it even more apparent. And the glossy carbon fiber is too bling bling. It will be matte plastic for now. But what colour? Red? I always liked charcoal black. 
+
+Todo:
+- Do inertia calculation to evaluate body/limb size. It might be too big for now. 
+- Model head with 3 servos. 
+- Add axi, render in more dynamic configuration, thing "twisted curius pose"
+
+Note:
+- Strength on a beam, bending either y or x, does not matter for 3d prints, the bending stress is still along the filament lines. 
+- XM430-250 is fastest and stronges for the money (see trossen robotics chart), not as efficient as XH, won't last as long. 
+
+
+**2018-02-16 10:05** Spent last night at FabLab NV, tweaking the leg design. Ended up with an assebled leg, with mockup body. I added u-indentation in tibia, for mounting on xm430, though I do not need it for xl430, i should remove it again, for strength in the plastic. I ended up with using mirrored I-type design for femur and coxa. Transversal rigidity should be fine when bolted to xl43. though mostly only two mount holes are used, 3 would be better, but with close surface contact on each side of the mounting holes  and suffucient bolt tension, warp should be negligible. 
 
 Todo:
 - Align femur servo parametrically in height with coxa servo. 
