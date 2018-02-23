@@ -1,3 +1,11 @@
+**2018-02-23 17:22 @work** Foot position trajectory should be optimized also for accuracy, speed, and overshoot. It should reach it's position, but do so with a certain speed. Not necessarily zero, the ground can take a beating, and so can the limbs, but how hard to hit depends on how softly to maneuver. 
+
+If motion planning includes both relative and absolute xyztpr, it could technically jump and crouch. Body relative to world, legs relative to body. But how does it plan location of bodyparts? As relative to body? What if it was to step over a box. Does it move body up relatively... I guess there is not really a relative z for body. It is more of a preferred z. A home-height. 
+
+Todo:
+- Train RNN foot trajectory planning given optimization goals. It should plan in time-space domain, but optimize for certain criteria (speed, energy, gentleness). It should trains against motor constraints of speed and torque. Against real inertias. 
+
+
 **2018-02-23 10:11 @work** I learned that cm904 cannot communicate faster than 1MBaud. openCR goes upto 4.5. Only USB2Dynamixel goes higher, but needs a separate power source. I don't need to optimize communication speed rigth now though. I do need the right controller and the right cables to interface with xl430 though. Still unsure. I think i need the 485 expansion board, but my servos are only ttl. Can't I just get the right molex connectors?
 
 Went through dynamixel_workbench position_controller tutorial, all there was was a launch file with communication/movement parameters. Positions were published to a ros service, with unit, id and value, e.g 'rad 5 0.4'. Dynamixel information was read from a topic, temperature, position, speed, torque. I do feel like this is not particularly efficient. Like, I would rather query for specific things myself, at a specific sample rate. It seems the dynamixel-SDK is more reliable in itself. Just create a ros service for control and topic for my info. Create connection function with ping etc. I want to train natural movement of a limb to a position. Feedback comes from simulation, with truth values of final position and values for torque based on inertia collisions. Then I want to train walking/moving body in XYZ and PhiThetaRho. I am thinking to have input as leg endeffector goal_position, goal speed
