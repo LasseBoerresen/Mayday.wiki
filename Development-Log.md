@@ -1,3 +1,23 @@
+**2018-02-23 10:11 @work** I learned that cm904 cannot communicate faster than 1MBaud. openCR goes upto 4.5. Only USB2Dynamixel goes higher, but needs a separate power source. I don't need to optimize communication speed rigth now though. I do need the right controller and the right cables to interface with xl430 though. Still unsure. I think i need the 485 expansion board, but my servos are only ttl. Can't I just get the right molex connectors?
+
+Went through dynamixel_workbench position_controller tutorial, all there was was a launch file with communication/movement parameters. Positions were published to a ros service, with unit, id and value, e.g 'rad 5 0.4'. Dynamixel information was read from a topic, temperature, position, speed, torque. I do feel like this is not particularly efficient. Like, I would rather query for specific things myself, at a specific sample rate. It seems the dynamixel-SDK is more reliable in itself. Just create a ros service for control and topic for my info. Create connection function with ping etc. I want to train natural movement of a limb to a position. Feedback comes from simulation, with truth values of final position and values for torque based on inertia collisions. Then I want to train walking/moving body in XYZ and PhiThetaRho. I am thinking to have input as leg endeffector goal_position, goal speed
+
+Legs could be trained not to move into each other, by training them together, and giving penalties for collisions. They should be able to feel the resistance in torque as a bad thing. 
+
+Hmm. Giving goal position for body. in xy  is not really possible. Maybe a speed goal is better. Getting it to naturally step forward will be difficult. It depends on how far away the final goal is. If it is within reach, just lean forward. If it is far away, don't lean, rather just start walking. A separate logic should determine the action. Leaning or walking. The highest level goal is one of satisfying needs, e.g. hunger. To satisfy hunger, move to charging station. To move there, follow a path. I the path is long, start walking. But when should it turn around, and when should it just back up? Well, I guess it depends on whether it needs to see. If it remembers its surroundings and probability of collision with unknown objects is low, just move backwards, otherwise, re-SLAM.  
+
+To learn how to walk, give as input body z-goal. Assuming flat floor for now. I need simulation to train what happens when foot hits the floor. With obstacles to move over, i.e. given a 3d map of surroundings, it should plan where to place the foot. Then it should actually move the foot. But planning position of each foot IS walking. That the foot moves is a separate problem. It could map the ground based on footholds, because it knows where it is and where its limbs are and when they touch the ground. But to begin with, it is a matter of planning foot positions. Inverse kinematics of each leg is simple, there is only one joint option for each goal position. If foot planning is trajectory based, leg planning is non-existing. It should just move directly between each foot position. Collision could be avoided in the 6-dimensional space of foot position. 
+
+But how should those foot positions be planned for walking? By training in simulation with different goal body speeds and z-positions? Is foot position relative to the body? Or is it relative to world? Or both? But will it learn correctly? Or will it just flail its limbs. 
+
+Todo:
+- Try to teach RNN to control leg to move to position, simply using homegrown kinetic model. Maybe with homegrown dynamic model, with inertia.
+- 
+
+
+**2018-02-19 22:00 @home** I installed raspberian on my RPi. Tried hard to scrape data from oreo website, but they use javascript, so i would need a real browser. I also tried connecting ethernet from my windows laptop, but without success. Maybe i should have restarted my pc. But I think the idea is not even good anymore. A physical box with light. 
+
+
 **2018-02-16 10:05** Just showed my robot at work, did a render. I have the feeling it is too aggressive. Maybe I should round off the dorsal fin, round the toe for polyurethane pad. Remove spine? I like how femur and tibian fits together, both curve and bracket, Maybe I can make it even more apparent. And the glossy carbon fiber is too bling bling. It will be matte plastic for now. But what colour? Red? I always liked charcoal black. 
 
 Todo:
