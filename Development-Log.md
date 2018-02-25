@@ -1,3 +1,21 @@
+**2018-02-23 17:22 @home** What is the goal? Up high it is to satisfy a need. Just below, it is to navigate to a desired location, either nest or person or exploratory point. From that goal point, a trajectory is planned, with intermediate goal points in space-time, defining a movement speed. All this is for the body. For May as a whole. It results in changing body movement speed goals, both xy and psi. Those high level body goals must then be translated to feet movements. Thus the main input is delta_x_goal, delta_y_goal, delta_psi_goal. Does it need the current delta_x, delta_y and delta_psi? It needs to know what the state is. In the case of arcade game, the current state was unavoidable. It was part of the features. Inputs should help to take decisions for what to do. Where to move each foot. That depends on the current body position. What if an external force changes the speed. How to react to someone pushing the robot sideways. That is more of a global trajectory planning problem. May needs to realize something has changed. In basic mode, she treads blindly. She knows her phi and theta body orientation, because of gravity, but psi and xyz are more difficult. Sure, we have compass. She has gyroscope and accelerometer, so if something happens, she knows, but how is she to react? she needs current state as input, because not only internal actions change the state, also external forces could apply. It is not just a static translation from start pose to goal pose, but active time-space planning. 
+
+Leg joint positions translate directly to foot position, so maybe it should just plan joint twists? It should know joint torque usage, current joint speed. If this is suddenly different than expected, it should react. But how. 
+
+
+What are the input and outputs of NN for foot trajectory planning? 
+
+RNN input:
+- current body pose
+- current foot positions 
+- current torque in 
+- goal body twist x, y, psi
+- goal body pose x, y, z, phi, theta, psi
+- 
+
+RNN output:
+- foot twist x,y,z
+
 **2018-02-23 17:22 @work** Foot position trajectory should be optimized also for accuracy, speed, and overshoot. It should reach it's position, but do so with a certain speed. Not necessarily zero, the ground can take a beating, and so can the limbs, but how hard to hit depends on how softly to maneuver. 
 
 If motion planning includes both relative and absolute xyztpr, it could technically jump and crouch. Body relative to world, legs relative to body. But how does it plan location of bodyparts? As relative to body? What if it was to step over a box. Does it move body up relatively... I guess there is not really a relative z for body. It is more of a preferred z. A home-height. 
