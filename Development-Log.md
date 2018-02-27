@@ -1,3 +1,11 @@
+**2018-02-28 00:00 @armchair** Followed ros tf add transform tutorial. Went in to debug the code, because the turtle was behaving weirdly, because the transform message was also weird. Turns out it was because I was sending both the static and the dynamic transform simultaneously. At least I got my hands dirty, and learned much more as a consequence. 
+
+And now I just finished the tf2 tutorials, including past transforms and quaternions, even though I still don't get how they work, but at least I understand that multiplying quartenions rotates from source to target. And they can be calculated from RPY values. 
+
+Todo:
+- Start ROS urdf tutorials for setting up Mayday! http://wiki.ros.org/urdf/Tutorials
+
+
 **2018-02-26 16:43 @work** Yesterday I got the gazebo lazerscanner tutorial to work, creating a world.sdf, defining a model with sensors and api for ros, so the speed of the rotational joint could be controlled externally. Basically, this could be used to control an entire robot, however, using a ros urdf and converting it to a sdf is probably better. Therefore, I continued with the ros tutorials for gazebo, but these referenced the ros toturials themselves, which in turn had the tf(transform frame) tutorials as prerequisites. Thus i began there, but was too tired to get much out of it. I researched a bit about quarternions, which tf2 uses, but I still do not entirely grasp how they are used for 3d rotation. Neither why a R4 vector is needed, not just at R3. It is something about rotating around a 3d vector. 
 
 
