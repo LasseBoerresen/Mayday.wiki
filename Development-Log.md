@@ -1,3 +1,6 @@
+**2018-03-01 15:38 UTC+1 @work** Resarched opencat yesterday, but was not particularly impressed. Some good comparison though. Found Aracna, https://www.youtube.com/watch?v=cIa00q6keXI, beautiful fully 3d printed design, joints and all, just not much range of motion, and the lever design is limited, however, so are human limbs, I cannot bend my knee or arm more than +- 60 deg. But I again decided to go for simple, mechanically and kinetically, with motors in the joints. I also found TITAN-XIII : Sprawling-type Quadruped Robot https://www.youtube.com/watch?v=xuSAidTF5Jk, with very fast dual spectra tendons and carbon fiber tube legs. 
+
+
 **2018-02-28 00:00 UTC+1 @armchair** Followed ros tf add transform tutorial. Went in to debug the code, because the turtle was behaving weirdly, because the transform message was also weird. Turns out it was because I was sending both the static and the dynamic transform simultaneously. At least I got my hands dirty, and learned much more as a consequence. 
 
 And now I just finished the tf2 tutorials, including past transforms and quaternions, even though I still don't get how they work, but at least I understand that multiplying quartenions rotates from source to target. And they can be calculated from RPY values. 
