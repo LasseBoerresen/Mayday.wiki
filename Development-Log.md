@@ -1,4 +1,11 @@
-**2018-03-01 15:38 UTC+1 @work** Resarched opencat yesterday, but was not particularly impressed. Some good comparison though. Found Aracna, https://www.youtube.com/watch?v=cIa00q6keXI, beautiful fully 3d printed design, joints and all, just not much range of motion, and the lever design is limited, however, so are human limbs, I cannot bend my knee or arm more than +- 60 deg. But I again decided to go for simple, mechanically and kinetically, with motors in the joints. I also found TITAN-XIII : Sprawling-type Quadruped Robot https://www.youtube.com/watch?v=xuSAidTF5Jk, with very fast dual spectra tendons and carbon fiber tube legs. 
+**2018-03-01 15:38 UTC+1 @work** I tried debugging urdf_sim_turtorial R2D2, but it still behaves slowly like a feather. Now I am building my own hexapod urdf model. Testing it early. I am thinking, for the sake of rnn training for walking simulation, as few elements as possible is desireable, but having motors is probably good, given it changes weight distribution significantly. 
+
+I should take robot vacation 9 days  before may. Maybe order a 3d-printer beforehand. Order servos. All 18? 18*350 = 6300dkk. Printer = 6000. RPi 3B = 250. CM485 = 300. Bolts. 3 cell battery = 11.1V.
+
+
+
+
+**2018-03-01 15:38 UTC+1 @work** Researched opencat yesterday, but was not particularly impressed. Some good comparison though. Found Aracna, https://www.youtube.com/watch?v=cIa00q6keXI, beautiful fully 3d printed design, joints and all, just not much range of motion, and the lever design is limited, however, so are human limbs, I cannot bend my knee or arm more than +- 60 deg. But I again decided to go for simple, mechanically and kinetically, with motors in the joints. I also found TITAN-XIII : Sprawling-type Quadruped Robot https://www.youtube.com/watch?v=xuSAidTF5Jk, with very fast dual spectra tendons and carbon fiber tube legs. 
 
 
 **2018-02-28 00:00 UTC+1 @armchair** Followed ros tf add transform tutorial. Went in to debug the code, because the turtle was behaving weirdly, because the transform message was also weird. Turns out it was because I was sending both the static and the dynamic transform simultaneously. At least I got my hands dirty, and learned much more as a consequence. 
