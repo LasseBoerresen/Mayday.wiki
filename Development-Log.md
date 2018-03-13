@@ -1,3 +1,6 @@
+**2018-03-10 17:48 UTC+1 @home** Finished simple box urdf, and it can be visualized in RVIZ. Now I need to add transmissions in order to simulate in gazebo.
+
+
 **2018-03-01 15:38 UTC+1 @work** I tried debugging urdf_sim_turtorial R2D2, but it still behaves slowly like a feather. Now I am building my own hexapod urdf model. Testing it early. I am thinking, for the sake of rnn training for walking simulation, as few elements as possible is desireable, but having motors is probably good, given it changes weight distribution significantly. 
 
 I should take robot vacation 9 days  before may. Maybe order a 3d-printer beforehand. Order servos. All 18? 18*350 = 6300dkk. Printer = 6000. RPi 3B = 250. CM485 = 300. Bolts. 3 cell battery = 11.1V.
