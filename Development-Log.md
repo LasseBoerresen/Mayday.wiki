@@ -1,3 +1,8 @@
+**2018-04-03 01:00 UTC+2 @home** Finally got back to modelling in fusion just in the last evening of the easter holiday. Redesigned the tibia to be more friendly and without wings. The missing wings makes it more narrow, but the symmetric femurs is a win. Now I need to reconfigure the joits for the leg assembly, because it mounts directly to the dynamixel now. With screws trough the face i guess. In the future, those screwholes could be plugged with a 3d printed cover. 
+
+Also, finally dynamixel workbench 2.x was downloadable from apt-get. 
+
+
 **2018-03-10 17:48 UTC+1 @home** Finished simple box urdf, and it can be visualized in RVIZ. Now I need to add transmissions in order to simulate in gazebo.
 
 
