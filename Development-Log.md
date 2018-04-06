@@ -1,3 +1,23 @@
+**2018-04-06 15:15 UTC+2 @work** Got  my 3 new XL-430-w250T dynamixels, and they seem legit!  Cables a bit too long for my use, should order som shorter ones. Or make the Tibia longer. Turns out I shoud remember the 4 screwholes on the femur. I need to center the hole such that the entire horn is covered and screwable. I don't want to have the femur cover the volume of the horn, it compromises the convexity of the part, making it harder to make in carbon fiber. The femur should be printed flat side down, for better adhesion and prettier outward facing side. I like the printing pattern it gets. 
+
+I really want to just order the rest of the motors. I will test them first, but Having an entire robot is a big motivation for me, even though It wont be able to move. I should probably order a spare as well. 
+
+How should I design the thorax? I want it to have vision like the robugtix. To begin with the raspberry pi camera. But what should the shape be? Maybe I should just mess around with a t-spline box. Could Be printed in two halves, does not have to be flat plates. I am thinking something like a-pod, with platforms for each servo. Maybe the spine ridge like on the Tibia. 
+
+I can use the color swap feature in slicer, to pause the print and insert nuts for stonger joints. Or may use magnets for something. I could 
+
+
+To do:
+- Assemble leg with joints in fusion
+- Model Thorax with two halves, for covering the electronics
+    - Design in eye and earholes. Maybe earholes like a black hole. 
+- Femur should be a bit narrower, so it does not hit the wide tibia when rotating. 
+- Only notch the holes for mounting, drill them later using actual drill. 
+    - Or, actually, inset the mounting holes, so screws are less visible. Maybe paint screws.
+    - Mounting holes can optionally be covered with at small printed cover. 
+
+
+
 **2018-04-03 01:00 UTC+2 @home** Finally got back to modelling in fusion just in the last evening of the easter holiday. Redesigned the tibia to be more friendly and without wings. The missing wings makes it more narrow, but the symmetric femurs is a win. Now I need to reconfigure the joits for the leg assembly, because it mounts directly to the dynamixel now. With screws trough the face i guess. In the future, those screwholes could be plugged with a 3d printed cover. 
 
 Also, finally dynamixel workbench 2.x was downloadable from apt-get. 
