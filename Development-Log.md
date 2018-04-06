@@ -8,6 +8,7 @@ I can use the color swap feature in slicer, to pause the print and insert nuts f
 
 
 To do:
+- Order the rest of the servos. Order 1 more xl-320 for the head. 
 - Assemble leg with joints in fusion
 - Model Thorax with two halves, for covering the electronics
     - Design in eye and earholes. Maybe earholes like a black hole. 
