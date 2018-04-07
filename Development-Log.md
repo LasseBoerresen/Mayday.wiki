@@ -1,3 +1,9 @@
+Buy longer 2mm bolts for horns, for stronger connections
+
+
+
+
+
 **2018-04-06 15:15 UTC+2 @work** Got  my 3 new XL-430-w250T dynamixels, and they seem legit!  Cables a bit too long for my use, should order som shorter ones. Or make the Tibia longer. Turns out I shoud remember the 4 screwholes on the femur. I need to center the hole such that the entire horn is covered and screwable. I don't want to have the femur cover the volume of the horn, it compromises the convexity of the part, making it harder to make in carbon fiber. The femur should be printed flat side down, for better adhesion and prettier outward facing side. I like the printing pattern it gets. 
 
 I really want to just order the rest of the motors. I will test them first, but Having an entire robot is a big motivation for me, even though It wont be able to move. I should probably order a spare as well. 
