@@ -1,3 +1,10 @@
+**2018-04-10 11:10 UTC+2 @home** Finished drilling out holes in coxi and tibia and assembling the leg. As I suspected, rigid link screws are bigger, 3mm/4mm to be exact. the others are 2/3.5. Also the screws should be longer and of better steel. And Torx. The head get destroyed too easily. 
+
+I learned that the coxa has to be more precisely level, otherwise the coxa servo will not be level. A better precision is gonna be worth gold for holes in the future. 
+
+buy torx small screwdrivers! Quality.
+
+
 **2018-04-10 11:45 UTC+2 @work** Finished all leg components for printing, and printed 1 leg. Just needt to drill out holes and print them. Printing on the side is the best for tibia, because of its curvature, otherwise one end will be quite weak. The two other parts can be printed flat. Maybe tibia can be printed with middel arch up, then no end will be completely vaulnerable, and it will not be week around the screw holes. Then it will look better as well. 
 
 
