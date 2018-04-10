@@ -1,7 +1,10 @@
-**2018-04-09 09:00 UTC+2 @work** Added ring to detailed area of coxa, gives better transition. Added mounting holes to all elements.
+**2018-04-10 11:45 UTC+2 @work** Finished all leg components for printing, and printed 1 leg. Just needt to drill out holes and print them. Printing on the side is the best for tibia, because of its curvature, otherwise one end will be quite weak. The two other parts can be printed flat. Maybe tibia can be printed with middel arch up, then no end will be completely vaulnerable, and it will not be week around the screw holes. Then it will look better as well. 
+
+
+**2018-04-09 09:00 UTC+2 @work** Added ring to detailed area of coxa, gives better transition. Added mounting holes to all elements. 
 
 To do:
-- Buy longer 2mm bolts for horns, for stronger connections
+- Buy longer 2mm bolts for horns and body, maybe not 2mm for body, for stronger connections
 - Cut out holes for bolts in cox, femur and tibia using proper cut, not chamfer, it is not perpendicular to hole. 
 
 
