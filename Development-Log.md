@@ -1,3 +1,8 @@
+**2018-04-19 13:45 UTC+2 @home** Went to 3d printing course sunday, and printed a grey version of the coxa with proper hole dimensions. also updated holes on tibia. I had troubles printing using my slic3r version, but an update worked. It seems from reseach that the underside will always be ugly, but could be better with a complete layer of support to push against. 
+
+Today I found the schematics for the xl430 connecotors. But I still cannot connect using the opencm904 alone. I will try to solder the opencm485. I succeded to connect to xl320 using roboplus, so it is not the connection or the board. 
+
+
 **2018-04-10 11:10 UTC+2 @home** Finished drilling out holes in coxi and tibia and assembling the leg. As I suspected, rigid link screws are bigger, 3mm/4mm to be exact. the others are 2/3.5. Also the screws should be longer and of better steel. And Torx. The head get destroyed too easily. 
 
 I learned that the coxa has to be more precisely level, otherwise the coxa servo will not be level. A better precision is gonna be worth gold for holes in the future. 
