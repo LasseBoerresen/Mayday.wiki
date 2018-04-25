@@ -1,3 +1,16 @@
+**2018-04-25 14:25 UTC+2 @Labitat** Just soldered opencm9.04 to connect to opencm485. Hopefully I can now move the leg. I have been working a lot the past week, just forgot to log :( I designed the robot body, with room for all electronics and everything. 
+
+![](https://photos.app.goo.gl/1p0yrysACf8uvm3A2)
+![](https://vignette.wikia.nocookie.net/bleachfanfiction/images/c/cf/Fasdf.jpg/revision/latest?cb=20110518015139)
+To do
+- Cut out holes for electronic fastening as well. Dynamixel style
+- Flip electronic boards, so they have easy access when opening robot. 
+- There should be no inner surfaces in robot. Waste of plastics and makes fitting more difficult. 
+- Print power and hdmi plugs in sito. 
+- print bigger holes for washers 
+- 0.8mm fillet on all body and leg screwholes Fits better with my design style. Also in earholes. Also on Dynamixel cutouts. Just Everywhere!
+
+
 **2018-04-19 13:45 UTC+2 @home** Went to 3d printing course sunday, and printed a grey version of the coxa with proper hole dimensions. also updated holes on tibia. I had troubles printing using my slic3r version, but an update worked. It seems from reseach that the underside will always be ugly, but could be better with a complete layer of support to push against. 
 
 Today I found the schematics for the xl430 connecotors. But I still cannot connect using the opencm904 alone. I will try to solder the opencm485. I succeded to connect to xl320 using roboplus, so it is not the connection or the board. 
