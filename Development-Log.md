@@ -1,7 +1,7 @@
 **2018-04-25 14:25 UTC+2 @Labitat** Just soldered opencm9.04 to connect to opencm485. Hopefully I can now move the leg. I have been working a lot the past week, just forgot to log :( I designed the robot body, with room for all electronics and everything. 
 
-![](https://photos.app.goo.gl/1p0yrysACf8uvm3A2)
-![](https://vignette.wikia.nocookie.net/bleachfanfiction/images/c/cf/Fasdf.jpg/revision/latest?cb=20110518015139)
+![](https://photos.google.com/share/AF1QipMwuXG24iX60ZwzLNISgjeAVfsukFXS6A87WX2LdRdjL_q0MzbrDFBoDCmGGppwYA/photo/AF1QipPaL1xAscBsdXpEJsvELEBLVRSKhkUHSddR6FXJ?key=di1PQTRuaktEQV9xNEhuZFBPVWJ4TXhJNkZBQlhn)
+
 To do
 - Cut out holes for electronic fastening as well. Dynamixel style
 - Flip electronic boards, so they have easy access when opening robot. 
