@@ -1,3 +1,16 @@
+**2018-04-26 13:17 UTC+2 @Home** Just got the entire silver leg assembled. Much better. It is just so satisfying to screw things together that just fit the first time. 
+
+![](https://github.com/LasseBoerresen/Mayday/blob/master/IMG_20180426_131617.jpg?raw=true)
+
+Got the legs to move, using real arduino ide. I read that opencm ide is discontiued. The problem is, arduino ide does not have the tosser example. Anyway, the xl430 does not work with it :( I will write to support. Otherwise I will implement my own code to send commands as syncwrite 1 2048. or something. There are not that many commands. 
+
+
+To do:
+- make coxa holes for big scres 4.5mm in diameter, now they are 3.5, too small.
+- Make sides of body a bit more flat, for better coxa range of motion. 
+- Embed cables inside femur
+
+
 **2018-04-25 14:25 UTC+2 @Labitat** Just soldered opencm9.04 to connect to opencm485. Hopefully I can now move the leg. I have been working a lot the past week, just forgot to log :( I designed the robot body, with room for all electronics and everything. 
 
 ![](https://github.com/LasseBoerresen/Mayday/blob/master/IMG_20180425_143109.jpg)
