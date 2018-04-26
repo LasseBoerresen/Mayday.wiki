@@ -1,3 +1,8 @@
+**2018-04-27 00:38 UTC+2 @Chilhood Home** I have put together the complete fusion model with all legs and i have been rendering. I seem to like the light grey color best, although carbon fiber still looks dope.  
+
+I also got the 3 servos moving together, and read the registers, like present position. Using dynamixel workbench in arduino ide, i need to use device 3 for communicationg through opencm485 and use the string and not adddres for the registers. 
+
+
 **2018-04-26 13:17 UTC+2 @Home** Just got the entire silver leg assembled. Much better. It is just so satisfying to screw things together that just fit the first time. Also, the dynamixel xl430 attrap with rotation worked perfectly. Now I just need to buy some more screws in elextra. They have boxes with 2 and 2.5 mm
 
 The electronics does not fit perfectly inside, but I can just destroy some walls. 
