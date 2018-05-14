@@ -1,3 +1,6 @@
+**2018-05-14 20:09 UTC+2 @FabLab NV** How do I continue with the robot. I guess I could do the NN. Theat is one of the things that I actually have on my thinkpad, and that I don't need electronics to work on. I do also want to extend the limbs a bit. Just because of aesthetics. But I can always do that. Could I create an extremely simple fake data set? Simply a csv with a few ... The network is a RNN trained by reinforcement learning. No answers. I don't know how it should output. 
+
+
 **2018-04-27 00:38 UTC+2 @Chilhood Home** I have put together the complete fusion model with all legs and i have been rendering. I seem to like the light grey color best, although carbon fiber still looks dope.  
 
 I also got the 3 servos moving together, and read the registers, like present position. Using dynamixel workbench in arduino ide, i need to use device 3 for communicationg through opencm485 and use the string and not adddres for the registers. 
