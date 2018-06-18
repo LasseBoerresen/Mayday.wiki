@@ -1,3 +1,12 @@
+**2018-06-18 18:00 UTC+2 @FabLab NV** Just recovered my dead dynamixel using the u2d2 and RoboPlus manager. Great experience. Real Eazy. Hopefully it will work as flawlessly using linux on the raspberry pi. Now to get all motors connected. A fellow labber told me that you can always keep tweaking, prompting me to just print v1, to actually get v1. I have all the gear. All I need are legs. I Soldered an input cable onto my 6-way splitter for dynamixel communication, and it worked, however, it was a fight! 
+
+Todo:
+- Add hot glue or sikaflex to bad solders.
+- Define ids of all dynamixels.
+- Order Nylon version of legs from print shop.
+
+
+
 **2018-05-14 20:09 UTC+2 @FabLab NV** How do I continue with the robot. I guess I could do the NN. Theat is one of the things that I actually have on my thinkpad, and that I don't need electronics to work on. I do also want to extend the limbs a bit. Just because of aesthetics. But I can always do that. Could I create an extremely simple fake data set? Simply a csv with a few ... The network is a RNN trained by reinforcement learning. No answers. I don't know how it should output. 
 
 
