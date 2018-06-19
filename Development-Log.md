@@ -2,6 +2,8 @@
 
 To do:
 - Redo all bodyparts. 
+    - Design Body as shell, just add mounts for electronics. Or just use velcro. 
+    - 
 - order the correct screws from that website Sebastian told me about. 
 
 
