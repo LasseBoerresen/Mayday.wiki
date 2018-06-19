@@ -2,6 +2,8 @@
 
 I should ad a piezo vibration sensor to detect taps on the bodycasing. 
 
+I want to redesign the tibia to wrap around the the tibia dynamixel. It will fit better with the general design. Except the body is more like the tibia...
+
 To do:
 - Redo all bodyparts. 
     - Design Body as shell, just add mounts for electronics. Or just use velcro. 
