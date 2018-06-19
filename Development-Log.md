@@ -4,6 +4,7 @@ To do:
 - Redo all bodyparts. 
     - Design Body as shell, just add mounts for electronics. Or just use velcro. 
     - 
+- Buy simplify3D and use sequential option to avoid failed prints when batching. 
 - order the correct screws from that website Sebastian told me about. 
 
 
