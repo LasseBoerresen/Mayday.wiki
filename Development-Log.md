@@ -1,3 +1,10 @@
+**2018-06-19 09:00 UTC+2 @Work** I want to order the rest of the legs. It seems that getting a lot out of FabLab is going to be hard. But prototypes yes. But If I am to order 12+12+6+1+1, I want them to be improved
+
+To do:
+- Redo all bodyparts. 
+- order the correct screws from that website Sebastian told me about. 
+
+
 **2018-06-18 18:00 UTC+2 @FabLab NV** Just recovered my dead dynamixel using the u2d2 and RoboPlus manager. Great experience. Real Eazy. Hopefully it will work as flawlessly using linux on the raspberry pi. Now to get all motors connected. A fellow labber told me that you can always keep tweaking, prompting me to just print v1, to actually get v1. I have all the gear. All I need are legs. I Soldered an input cable onto my 6-way splitter for dynamixel communication, and it worked, however, it was a fight! 
 
 Todo:
