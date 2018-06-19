@@ -1,5 +1,7 @@
 **2018-06-19 09:00 UTC+2 @Work** I want to order the rest of the legs. It seems that getting a lot out of FabLab is going to be hard. But prototypes yes. But If I am to order 12+12+6+1+1, I want them to be improved
 
+I should ad a piezo vibration sensor to detect taps on the bodycasing. 
+
 To do:
 - Redo all bodyparts. 
     - Design Body as shell, just add mounts for electronics. Or just use velcro. 
