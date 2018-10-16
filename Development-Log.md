@@ -1,3 +1,5 @@
+**2018-10-16 10:35 UTC+2 @Work** Just to be clear. The robot is assembled and stands in the window. It can move, but only hard coded movements. The next thing I want to do, is to make it learn to react to inputs specifying its body positin, x, y, z, roll, pitch and yaw. Not walk. Not yet. I want a RNN to take control position as input and output movements for each actuator. I need this coupled to Gazebo for simulating and training. 
+
 **2018-06-19 09:00 UTC+2 @Work** I want to order the rest of the legs. It seems that getting a lot out of FabLab is going to be hard. But prototypes yes. But If I am to order 12+12+6+1+1, I want them to be improved
 
 I should ad a piezo vibration sensor to detect taps on the bodycasing. 
