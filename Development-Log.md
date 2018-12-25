@@ -1,4 +1,4 @@
-**2018-12-25 15:35 UTC+2 @Childhood Home** Got May to walk today, simply cycling through the 4 stances of tri-gait. Showed it to Marius. THe sillicone rubber was worn off the toe tips. It is way too thing and too soft. But the friction is good. 
+**2018-12-25 15:35 UTC+1 @Childhood Home** Got May to walk today, simply cycling through the 4 stances of tri-gait. Showed it to Marius. THe sillicone rubber was worn off the toe tips. It is way too thing and too soft. But the friction is good. 
 
 I want to begin training the body positioning. Simply set a goal position and orientation. How should it handle out of range request? The easy solution is to set cut offs. Or maybe the optimization algorithm will simply learn what its reach is. How do you teach it to differ between standing high and jumping? I guess that is a question for another afsnit. Firstly, I need to get rviz and gazebo to syncronize. Then I need to be able to get and send motor positions to ros. From there, I need to get and control those from python. 
 
