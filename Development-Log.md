@@ -1,3 +1,8 @@
+**2018-12-25 15:35 UTC+2 @Childhood Home** Got May to walk today, simply cycling through the 4 stances of tri-gait. Showed it to Marius. THe sillicone rubber was worn off the toe tips. It is way too thing and too soft. But the friction is good. 
+
+I want to begin training the body positioning. Simply set a goal position and orientation. How should it handle out of range request? The easy solution is to set cut offs. Or maybe the optimization algorithm will simply learn what its reach is. How do you teach it to differ between standing high and jumping? I guess that is a question for another afsnit. Firstly, I need to get rviz and gazebo to syncronize. Then I need to be able to get and send motor positions to ros. From there, I need to get and control those from python. 
+
+
 **2018-10-16 10:35 UTC+2 @Work** Just to be clear. The robot is assembled and stands in the window. It can move, but only hard coded movements. The next thing I want to do, is to make it learn to react to inputs specifying its body positin, x, y, z, roll, pitch and yaw. Not walk. Not yet. I want a RNN to take control position as input and output movements for each actuator. I need this coupled to Gazebo for simulating and training. 
 
 **2018-06-19 09:00 UTC+2 @Work** I want to order the rest of the legs. It seems that getting a lot out of FabLab is going to be hard. But prototypes yes. But If I am to order 12+12+6+1+1, I want them to be improved
