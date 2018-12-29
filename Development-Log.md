@@ -1,4 +1,4 @@
-**2018-12-29 11:40 UTC+1 @Childhood Home** I figure out how to set the initial configuration of the robot. Now I just need to also set the initial jointposition so the robot keeps this pose.
+**2018-12-29 11:40 UTC+1 @Childhood Home** I figure out how to set the initial configuration of the robot. Now I just need to also set the initial jointposition so the robot keeps this pose. P.S. Actually, it seems that it does keep the configuration.
 
 >> rosservice call /gazebo/set_model_configuration '{ model_name: "mayday", urdf_param_name: "robot_description", joint_names: [ "right_front_femur_dynamixel_to_left_femur_joint" ], joint_positions: [1.5]}'
 
