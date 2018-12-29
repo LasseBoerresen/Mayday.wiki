@@ -1,4 +1,14 @@
-**2018-12-25 15:35 UTC+1 @Childhood Home** Got May to walk today, simply cycling through the 4 stances of tri-gait. Showed it to Marius. THe sillicone rubber was worn off the toe tips. It is way too thing and too soft. But the friction is good. 
+**2018-12-29 00:10 UTC+1 @Childhood Home** The robot simulation and visualization is working! And I have checked in everything, so it should most likely be possible to recreate this. Except that, all the libraries and software that I am using, ros-kinetics, gazebo7 etc.. How can I check that in? Incremental backups? Like taking an aws snapshot. I will use deja-dup to create incremental backups of / on my lacie harddisk. 
+
+In order to run the current progress, run:
+>> roslaunch mayday_gazebo mayday.launch
+
+Control motors by running
+>> rosrun rqt_gui rqt_gui
+and add a plugin->plot and a plugin->topic->[+]
+
+
+**2018-12-25 16:35 UTC+1 @Childhood Home** Got May to walk today, simply cycling through the 4 stances of tri-gait. Showed it to Marius. THe sillicone rubber was worn off the toe tips. It is way too thing and too soft. But the friction is good. 
 
 I want to begin training the body positioning. Simply set a goal position and orientation. How should it handle out of range request? The easy solution is to set cut offs. Or maybe the optimization algorithm will simply learn what its reach is. How do you teach it to differ between standing high and jumping? I guess that is a question for another afsnit. Firstly, I need to get rviz and gazebo to syncronize. Then I need to be able to get and send motor positions to ros. From there, I need to get and control those from python. 
 
