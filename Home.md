@@ -10,10 +10,11 @@ backup '/', ignore '/media/lb/lacie', backup to '/media/lb/lacie/dejadup_sudo'
 > source /home/lb/catkin_ws/devel/setup.bash
 3. Run this launch file to run the simulation and visualization
 > roslaunch mayday_gazebo mayday.launch
+
 The following is now automatic in mayday.launch:
-run rqt to play with the robot
+a. run rqt to play with the robot
 > rosrun rqt_gui rqt_gui
-run rviz to visualize robot. set fixed frame to base_link. add robot_model
+b. run rviz to visualize robot. set fixed frame to base_link. add robot_model
 > rosrun rviz rviz
 
 6. check in changes to git for /home/lb/Mayday.
