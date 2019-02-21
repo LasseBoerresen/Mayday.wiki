@@ -11,13 +11,13 @@ https://askubuntu.com/a/685292/664584
 > rosservice call /gazebo/set_model_configuration '{ model_name: "mayday", urdf_param_name: "robot_description", joint_names: [ "right_front_femur_dynamixel_to_left_femur_joint" ], joint_positions: [1.5]}'
 
 
-**2018-12-29 00:10 UTC+1 @Childhood Home** The robot simulation and visualization is working! And I have checked in everything, so it should most likely be possible to recreate this. Except that, all the libraries and software that I am using, ros-kinetics, gazebo7 etc.. How can I check that in? Incremental backups? Like taking an aws snapshot. I will use deja-dup to create incremental backups of / on my lacie harddisk. 
+**2018-12-29 00:10 UTC+1 @Childhood Home** The robot simulation and visualization is working! And I have checked in everything, so it should most likely be possible to recreate this. Except that, all the libraries and software that I am using, ros-kinetics, gazebo7 etc.. How can I check that in? Incremental backups? Like taking an aws snapshot. I will use deja-dup to create incremental backups of / on my lacie hard disk. 
 
 In order to run the current progress, run:
->> roslaunch mayday_gazebo mayday.launch
+> roslaunch mayday_gazebo mayday.launch
 
 Control motors by running
->> rosrun rqt_gui rqt_gui
+> rosrun rqt_gui rqt_gui
 and add a plugin->plot and a plugin->topic->[+]
 
 
