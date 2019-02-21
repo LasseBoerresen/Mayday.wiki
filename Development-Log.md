@@ -1,6 +1,14 @@
+**2019-02-21 21:51 UTC+1 @Home** I had the problem that pycharm could not import rospy and in the package manager many ros packages were missing. But I could run "import rospy" in a regular terminal, but not pytcharm python terminal. The problem was that ros saves python packages in special locations both in the ros installation path and in catkin_ws. I had to add those two manually to the project intrepreter in pytcharm, by first finding them in sys.path in the regular python console:
+
+'/home/lb/catkin_ws/devel/lib/python2.7/dist-packages'
+'/opt/ros/kinetic/lib/python2.7/dist-packages',
+
+The solution came from here:
+https://askubuntu.com/a/685292/664584
+
 **2018-12-29 11:40 UTC+1 @Childhood Home** I figure out how to set the initial configuration of the robot. Now I just need to also set the initial jointposition so the robot keeps this pose. P.S. Actually, it seems that it does keep the configuration.
 
->> rosservice call /gazebo/set_model_configuration '{ model_name: "mayday", urdf_param_name: "robot_description", joint_names: [ "right_front_femur_dynamixel_to_left_femur_joint" ], joint_positions: [1.5]}'
+> rosservice call /gazebo/set_model_configuration '{ model_name: "mayday", urdf_param_name: "robot_description", joint_names: [ "right_front_femur_dynamixel_to_left_femur_joint" ], joint_positions: [1.5]}'
 
 
 **2018-12-29 00:10 UTC+1 @Childhood Home** The robot simulation and visualization is working! And I have checked in everything, so it should most likely be possible to recreate this. Except that, all the libraries and software that I am using, ros-kinetics, gazebo7 etc.. How can I check that in? Incremental backups? Like taking an aws snapshot. I will use deja-dup to create incremental backups of / on my lacie harddisk. 
