@@ -13,9 +13,9 @@ backup '/', ignore '/media/lb/lacie', backup to '/media/lb/lacie/dejadup_sudo'
 
 The following is now automatic in mayday.launch:
 
-a. run rqt to play with the robot
+1. run rqt to play with the robot
 > rosrun rqt_gui rqt_gui
-b. run rviz to visualize robot. set fixed frame to base_link. add robot_model
+2. run rviz to visualize robot. set fixed frame to base_link. add robot_model
 > rosrun rviz rviz
 
 6. check in changes to git for /home/lb/Mayday.
