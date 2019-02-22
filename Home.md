@@ -1,4 +1,4 @@
-# Welcome to the Lumos wiki!
+# Welcome to the Mayday wiki!
 
 To work with the robot at the present state of development, do the following:
 
