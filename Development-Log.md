@@ -1,3 +1,6 @@
+**2019-02-22 10:22 UTC+1 @work** I got ros connected to python! Quite easy in facet, just a publisher script, 5 lines maybe. But because the gazebo simulation uses controllers, all the topics are available for controlling, simply by publishing a std_msgs/float64 to the joint topic. I think I still need to publish more data about the robot state, where it is in the world and if it is moving up or down etc. But basically I could start teaching the robot to walk by sending commands and reading back its position! 
+
+
 **2019-02-21 21:51 UTC+1 @Home** I had the problem that pycharm could not import rospy and in the package manager many ros packages were missing. But I could run "import rospy" in a regular terminal, but not pytcharm python terminal. The problem was that ros saves python packages in special locations both in the ros installation path and in catkin_ws. I had to add those two manually to the project intrepreter in pytcharm, by first finding them in sys.path in the regular python console:
 
 '/home/lb/catkin_ws/devel/lib/python2.7/dist-packages'
@@ -5,6 +8,7 @@
 
 The solution came from here:
 https://askubuntu.com/a/685292/664584
+
 
 **2018-12-29 11:40 UTC+1 @Childhood Home** I figure out how to set the initial configuration of the robot. Now I just need to also set the initial jointposition so the robot keeps this pose. P.S. Actually, it seems that it does keep the configuration.
 
