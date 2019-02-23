@@ -1,7 +1,12 @@
+**2019-02-23 13:13 UTC+1 @home** I got pycharm to execute ros libraries by starting it directly from the bash terminal, because then it runs in the same environment as roscore. Now I can debug. 
+
+I also decided to use a urdf parser to get the description of the robot and use that to build my robot model. I still sort of want a library to then move this robot, but at least now I have the structure. Next is to take the description of the different joints and actuators and send commands to them. This initiation is a bit different than actually moving, because it tries to control each limb individually, when the goal is to let a nn control all of them with at set point goal. 
+
+
 **2019-02-22 10:22 UTC+1 @work** I got ros connected to python! Quite easy in facet, just a publisher script, 5 lines maybe. But because the gazebo simulation uses controllers, all the topics are available for controlling, simply by publishing a std_msgs/float64 to the joint topic. I think I still need to publish more data about the robot state, where it is in the world and if it is moving up or down etc. But basically I could start teaching the robot to walk by sending commands and reading back its position! 
 
 
-**2019-02-21 21:51 UTC+1 @Home** I had the problem that pycharm could not import rospy and in the package manager many ros packages were missing. But I could run "import rospy" in a regular terminal, but not pytcharm python terminal. The problem was that ros saves python packages in special locations both in the ros installation path and in catkin_ws. I had to add those two manually to the project intrepreter in pytcharm, by first finding them in sys.path in the regular python console:
+**2019-02-21 21:51 UTC+1 @Home** I had the problem that pycharm could not import rospy and in the package manager many ros packages were missing. But I could run "import rospy" in a regular terminal, but not pycharm python terminal. The problem was that ros saves python packages in special locations both in the ros installation path and in catkin_ws. I had to add those two manually to the project intrepreter in pytcharm, by first finding them in sys.path in the regular python console:
 
 '/home/lb/catkin_ws/devel/lib/python2.7/dist-packages'
 '/opt/ros/kinetic/lib/python2.7/dist-packages',
