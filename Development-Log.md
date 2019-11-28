@@ -6,6 +6,11 @@ Anyway, for now, I can just tuck her in myself. I will just need a sligtly large
 I was also thinking that her nest could be a near negative of her shape, with sloped sides, for easy locationing on top of the charging area.
 
 
+For a sleep mode for rp4, I could add the sleepypi hat, https://spellfoundry.com/2019/08/12/sleepy-pi-2-and-raspberry-pi-4-compatibility/. They do not mention wattage, but since they say it is compattblle it should be fine. The usbc version is coming in november 2019, better compatible for rp4 https://spellfoundry.com/product/sleepy-pi-2-usb-c/.  Esentially, this turns rpi on or off. Then I guess it should wake when it is done charging. I could also just use a mosfet to cut power when charging starts. 
+
+I could also just start with building nice spring loaded charging ports, what will connect to the underbelly of Mayday. Then I will not have power problems, but I will have connection problems. . Anyway, she is nowhere nere close to navigating around by her self, so there is no need for wirelesscharging, because she will never return home by herselv anyway. 
+
+
 **2019-11-28 08:30 UTC+1 @Markmandsgade** I was looking at Single Board Compute yesterday, and it looks like nVidia Jetson nano is a really good candidate. It is much cheaper than its predecessors and it runs full ubuntu, with preinstalled ros. It is literally made for robotics. For an accelerometer, 10 axis from adafruit can be plugged directly to i2c connection on the board, see https://www.jetsonhacks.com/2015/04/23/inertial-measurement-unit-imu-part-ii/.  My biggest problem with it is its size. It is quite a bit taller and wider than raspberry pi. And maybe double the price.   
 
 After watching this comparison video, I am leaning towards the raspberry pi 4 for the first version. I am nowhere near using the gpu on the jetson, and it is almost twice the footprint, with the same cpu and ram. 
