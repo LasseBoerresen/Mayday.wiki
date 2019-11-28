@@ -1,7 +1,7 @@
 # Welcome to the Mayday wiki!
 
+[![Mayday Working - First Demo](https://img.youtube.com/vi/VID/0.jpg)](https://youtu.be/liucpPML-Sw)
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/liucpPML-Sw" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 
 To work with the robot at the present state of development, do the following:
