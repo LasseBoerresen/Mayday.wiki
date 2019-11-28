@@ -1,5 +1,8 @@
 # Welcome to the Mayday wiki!
 
+[![IMAGE ALT TEXT HERE](http://img.youtube.com/vi/YOUTUBE_VIDEO_ID_HERE/0.jpg)](https://youtu.be/liucpPML-Sw)
+
+
 To work with the robot at the present state of development, do the following:
 
 1. Take a full system backup with deja-dup, so library changes can be reverted after messing around. 
