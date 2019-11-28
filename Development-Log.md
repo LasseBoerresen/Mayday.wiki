@@ -1,4 +1,25 @@
-**2019-11-28 14:30 UTC+1 @Nordhavn** I was researching how to wirelessly charge mayday from her nest. However, with raspberry pi 4 drawing 3w in idle mode, and standard wireless chargers maximum outputting 5w (info on rpi power consumption: https://www.tomshardware.com/reviews/raspberry-pi-4-b,6193.html), it would probably not work. I could try, maybe 5w can overcome 3w. If so, I would buy this from MicroElectronika (https://www.mikroe.com/qi-receiver-click). This article very well reviews a wurth 15w development kit, but it costs 1200+ dkk. https://www.element14.com/community/roadTestReviews/2558/l/wireless-power-design-kit-medium-power-review
+**2019-11-28 22:00 UTC+1 @Markmandsgade**
+Screws for Mayday:
+
+dynamixel faces: 
+8 * 2 motors * 6 legs = 96 + extra 10 = 106
+max 4mm deep.4 mm holes through plastic. 4mm holes in dynamixel. Must be counter sunk. substract head height. = 8mm overall
+Special thread, for plastic
+2.5 thread
+
+body to dynamixel:
+4 * 1 motors *6 legs = 24 + extra = 34
+12mm hole in dynamixel. same as above but 10(to 12) mm plastic hole = 24 mm.
+m2.5
+
+dynamixel servo head:
+8 * 3 motors * 6 legs = 144 + extre 10 = 154
+2mm wide. 3.5 thread length max. 4mm outside screw hole. total 7.5 overall. 7 is better. 
+
+
+
+**2019-11-28 14:30 UTC+1 @Nordhavn**
+I was researching how to wirelessly charge mayday from her nest. However, with raspberry pi 4 drawing 3w in idle mode, and standard wireless chargers maximum outputting 5w (info on rpi power consumption: https://www.tomshardware.com/reviews/raspberry-pi-4-b,6193.html), it would probably not work. I could try, maybe 5w can overcome 3w. If so, I would buy this from MicroElectronika (https://www.mikroe.com/qi-receiver-click). This article very well reviews a wurth 15w development kit, but it costs 1200+ dkk. https://www.element14.com/community/roadTestReviews/2558/l/wireless-power-design-kit-medium-power-review
 
 
 Anyway, for now, I can just tuck her in myself. I will just need a sligtly larger battery to compensate for more inconvinient chargint. 
@@ -14,35 +35,42 @@ For screws, i should buy from accu. Their website is the best. I want this https
 
 Robotis has released new dynamixel x (and pro +) motors. Especially the xl2 is interesting, combining 2 motors in 1, perfect for coxa motors. Except, htat then the motor will be movingm not the coxa joint. http://emanual.robotis.com/docs/en/dxl/x/2xl430-w250/
 
-**2019-11-28 08:30 UTC+1 @Markmandsgade** I was looking at Single Board Compute yesterday, and it looks like nVidia Jetson nano is a really good candidate. It is much cheaper than its predecessors and it runs full ubuntu, with preinstalled ros. It is literally made for robotics. For an accelerometer, 10 axis from adafruit can be plugged directly to i2c connection on the board, see https://www.jetsonhacks.com/2015/04/23/inertial-measurement-unit-imu-part-ii/.  My biggest problem with it is its size. It is quite a bit taller and wider than raspberry pi. And maybe double the price.   
+**2019-11-28 08:30 UTC+1 @Markmandsgade**
+I was looking at Single Board Compute yesterday, and it looks like nVidia Jetson nano is a really good candidate. It is much cheaper than its predecessors and it runs full ubuntu, with preinstalled ros. It is literally made for robotics. For an accelerometer, 10 axis from adafruit can be plugged directly to i2c connection on the board, see https://www.jetsonhacks.com/2015/04/23/inertial-measurement-unit-imu-part-ii/.  My biggest problem with it is its size. It is quite a bit taller and wider than raspberry pi. And maybe double the price.   
 
 After watching this comparison video, I am leaning towards the raspberry pi 4 for the first version. I am nowhere near using the gpu on the jetson, and it is almost twice the footprint, with the same cpu and ram. 
 
 for camera with lens, rs has this https://www.rs-online.com/designspark/new-raspberry-pi-camera-module-kits-and-lenses
 
-**2019-11-28 00:00 UTC+1 @Markmandsgade** I cleaned up my dynamixel code, created functions and added usage of the dynamixel controller dxl_write and dxl_read function that makes controlling a dynamixel a one liner, no matter how many bytes the command is. 
+**2019-11-28 00:00 UTC+1 @Markmandsgade**
+I cleaned up my dynamixel code, created functions and added usage of the dynamixel controller dxl_write and dxl_read function that makes controlling a dynamixel a one liner, no matter how many bytes the command is. 
 
 I should however, abstract even further, sending joint goal position using ros, with a subscriber listening to a topic, then calling these dynamixel commands, if I am using the real robot, or sending on to gazobo if I am simulating. 
 
 TODO I should be able to figure out the height of the body and the orientation, based on forward kinematics. I know the angle of each leg. If I assume a flat surface, I can fit at surface to the position of the toes, the lowest 3 will be the resting points (more than 3 may fit the fit). Then I can calculate backwards, what hight the body is at, and what angle. So I don't need IMU for now, even though it would be a good way to double check the values (think kalman filter). With this information, I could train the real robot to move its legs in order to orient its body. 
 
-**2019-11-11 21:47 UTC+1 @Markmandsgade** I should work on the interface between python and the robot/simulation. The more similar these are, the more likely it is that what is learned in simulation can be transferred to the robot. Also, the simulation could be calibrated to the real robot, using structured tests of acceleration etc. 
+**2019-11-11 21:47 UTC+1 @Markmandsgade**
+I should work on the interface between python and the robot/simulation. The more similar these are, the more likely it is that what is learned in simulation can be transferred to the robot. Also, the simulation could be calibrated to the real robot, using structured tests of acceleration etc. 
 
 Additionaly, I noted, that the physical robot should be improved several places. I need a separate access lit, so all structual screws does not need to be removed for access to the electronics. The femurs must be flattened on the inside, such that a better 4-screw connection can be made. On the body, the through holes for mounting the top to the servos should have more plastic, and probably longer screws. 
 
-**2019-04-08 17:36 UTC+2 @Kattesundet** I basically have 2 goals for May, one is to be able to walk gracefully, and firstly, just move her body gracefully. For this, I need to set up a feedback loop controlling the servos using a neural network. This network is to be trained using reinforcement learning to perform some predefined movements. This has to be trained using gazebo. 
+**2019-04-08 17:36 UTC+2 @Kattesundet**
+I basically have 2 goals for May, one is to be able to walk gracefully, and firstly, just move her body gracefully. For this, I need to set up a feedback loop controlling the servos using a neural network. This network is to be trained using reinforcement learning to perform some predefined movements. This has to be trained using gazebo. 
 The other thing I would like is for May to be autonomous within my room or within the apartment. Basically, be able to move around, come back to her nest and recharge wirelessly using a Qi. I could add a sort of beakon, maybe ultrasound, for her to follow. That would tie in nicely with my thesis and would be a way for her to go back. Electronically, I would need to hook up the charging system and to actually run on her code on a smartphone connected to the robotis controller. Or actually, I was planning to use the raspberry in between, so the phone can just charge from that. But this would take quite some work on its own, and right now she can't even move around. So I would prefer getting somewhere with that first. I am assuming a flat surface, which should make it feasible. But I am unsure of how I will get it to actually move the way I wan't and not just flail. Maybe some kind of mimmic learning, where the approximate movement I want is telegraphed, like restricting positions to leg up-forward, leg up-center, etc, learning this set, combining these few positions into actually walking, then opening up freedom of movement... 
 
 
-**2019-02-23 13:13 UTC+1 @home** I got pycharm to execute ros libraries by starting it directly from the bash terminal (/snap/pycharm-community/current$ ./bin/pycharm.sh), because then it runs in the same environment as roscore. Now I can debug. 
+**2019-02-23 13:13 UTC+1 @home**
+I got pycharm to execute ros libraries by starting it directly from the bash terminal (/snap/pycharm-community/current$ ./bin/pycharm.sh), because then it runs in the same environment as roscore. Now I can debug. 
 
 I also decided to use a urdf parser to get the description of the robot and use that to build my robot model. I still sort of want a library to then move this robot, but at least now I have the structure. Next is to take the description of the different joints and actuators and send commands to them. This initiation is a bit different than actually moving, because it tries to control each limb individually, when the goal is to let a nn control all of them with at set point goal. 
 
 
-**2019-02-22 10:22 UTC+1 @work** I got ros connected to python! Quite easy in facet, just a publisher script, 5 lines maybe. But because the gazebo simulation uses controllers, all the topics are available for controlling, simply by publishing a std_msgs/float64 to the joint topic. I think I still need to publish more data about the robot state, where it is in the world and if it is moving up or down etc. But basically I could start teaching the robot to walk by sending commands and reading back its position! 
+**2019-02-22 10:22 UTC+1 @work**
+I got ros connected to python! Quite easy in facet, just a publisher script, 5 lines maybe. But because the gazebo simulation uses controllers, all the topics are available for controlling, simply by publishing a std_msgs/float64 to the joint topic. I think I still need to publish more data about the robot state, where it is in the world and if it is moving up or down etc. But basically I could start teaching the robot to walk by sending commands and reading back its position! 
 
 
-**2019-02-21 21:51 UTC+1 @Home** I had the problem that pycharm could not import rospy and in the package manager many ros packages were missing. But I could run "import rospy" in a regular terminal, but not pycharm python terminal. The problem was that ros saves python packages in special locations both in the ros installation path and in catkin_ws. I had to add those two manually to the project intrepreter in pytcharm, by first finding them in sys.path in the regular python console:
+**2019-02-21 21:51 UTC+1 @Home**
+I had the problem that pycharm could not import rospy and in the package manager many ros packages were missing. But I could run "import rospy" in a regular terminal, but not pycharm python terminal. The problem was that ros saves python packages in special locations both in the ros installation path and in catkin_ws. I had to add those two manually to the project intrepreter in pytcharm, by first finding them in sys.path in the regular python console:
 
 '/home/lb/catkin_ws/devel/lib/python2.7/dist-packages'
 '/opt/ros/kinetic/lib/python2.7/dist-packages',
@@ -51,12 +79,14 @@ The solution came from here:
 https://askubuntu.com/a/685292/664584
 
 
-**2018-12-29 11:40 UTC+1 @Childhood Home** I figure out how to set the initial configuration of the robot. Now I just need to also set the initial jointposition so the robot keeps this pose. P.S. Actually, it seems that it does keep the configuration.
+**2018-12-29 11:40 UTC+1 @Childhood Home**
+I figure out how to set the initial configuration of the robot. Now I just need to also set the initial jointposition so the robot keeps this pose. P.S. Actually, it seems that it does keep the configuration.
 
 > rosservice call /gazebo/set_model_configuration '{ model_name: "mayday", urdf_param_name: "robot_description", joint_names: [ "right_front_femur_dynamixel_to_left_femur_joint" ], joint_positions: [1.5]}'
 
 
-**2018-12-29 00:10 UTC+1 @Childhood Home** The robot simulation and visualization is working! And I have checked in everything, so it should most likely be possible to recreate this. Except that, all the libraries and software that I am using, ros-kinetics, gazebo7 etc.. How can I check that in? Incremental backups? Like taking an aws snapshot. I will use deja-dup to create incremental backups of / on my lacie hard disk. 
+**2018-12-29 00:10 UTC+1 @Childhood Home**
+The robot simulation and visualization is working! And I have checked in everything, so it should most likely be possible to recreate this. Except that, all the libraries and software that I am using, ros-kinetics, gazebo7 etc.. How can I check that in? Incremental backups? Like taking an aws snapshot. I will use deja-dup to create incremental backups of / on my lacie hard disk. 
 
 In order to run the current progress, run:
 > roslaunch mayday_gazebo mayday.launch
@@ -66,14 +96,17 @@ Control motors by running
 and add a plugin->plot and a plugin->topic->[+]
 
 
-**2018-12-25 16:35 UTC+1 @Childhood Home** Got May to walk today, simply cycling through the 4 stances of tri-gait. Showed it to Marius. THe sillicone rubber was worn off the toe tips. It is way too thing and too soft. But the friction is good. 
+**2018-12-25 16:35 UTC+1 @Childhood Home**
+Got May to walk today, simply cycling through the 4 stances of tri-gait. Showed it to Marius. THe sillicone rubber was worn off the toe tips. It is way too thing and too soft. But the friction is good. 
 
 I want to begin training the body positioning. Simply set a goal position and orientation. How should it handle out of range request? The easy solution is to set cut offs. Or maybe the optimization algorithm will simply learn what its reach is. How do you teach it to differ between standing high and jumping? I guess that is a question for another afsnit. Firstly, I need to get rviz and gazebo to syncronize. Then I need to be able to get and send motor positions to ros. From there, I need to get and control those from python. 
 
 
-**2018-10-16 10:35 UTC+2 @Work** Just to be clear. The robot is assembled and stands in the window. It can move, but only hard coded movements. The next thing I want to do, is to make it learn to react to inputs specifying its body positin, x, y, z, roll, pitch and yaw. Not walk. Not yet. I want a RNN to take control position as input and output movements for each actuator. I need this coupled to Gazebo for simulating and training. 
+**2018-10-16 10:35 UTC+2 @Work**
+Just to be clear. The robot is assembled and stands in the window. It can move, but only hard coded movements. The next thing I want to do, is to make it learn to react to inputs specifying its body positin, x, y, z, roll, pitch and yaw. Not walk. Not yet. I want a RNN to take control position as input and output movements for each actuator. I need this coupled to Gazebo for simulating and training. 
 
-**2018-06-19 09:00 UTC+2 @Work** I want to order the rest of the legs. It seems that getting a lot out of FabLab is going to be hard. But prototypes yes. But If I am to order 12+12+6+1+1, I want them to be improved
+**2018-06-19 09:00 UTC+2 @Work**
+I want to order the rest of the legs. It seems that getting a lot out of FabLab is going to be hard. But prototypes yes. But If I am to order 12+12+6+1+1, I want them to be improved
 
 I should ad a piezo vibration sensor to detect taps on the bodycasing. 
 
@@ -87,7 +120,8 @@ To do:
 - order the correct screws from that website Sebastian told me about. 
 
 
-**2018-06-18 18:00 UTC+2 @FabLab NV** Just recovered my dead dynamixel using the u2d2 and RoboPlus manager. Great experience. Real Eazy. Hopefully it will work as flawlessly using linux on the raspberry pi. Now to get all motors connected. A fellow labber told me that you can always keep tweaking, prompting me to just print v1, to actually get v1. I have all the gear. All I need are legs. I Soldered an input cable onto my 6-way splitter for dynamixel communication, and it worked, however, it was a fight! 
+**2018-06-18 18:00 UTC+2 @FabLab NV**
+Just recovered my dead dynamixel using the u2d2 and RoboPlus manager. Great experience. Real Eazy. Hopefully it will work as flawlessly using linux on the raspberry pi. Now to get all motors connected. A fellow labber told me that you can always keep tweaking, prompting me to just print v1, to actually get v1. I have all the gear. All I need are legs. I Soldered an input cable onto my 6-way splitter for dynamixel communication, and it worked, however, it was a fight! 
 
 Todo:
 - Add hot glue or sikaflex to bad solders.
@@ -96,16 +130,19 @@ Todo:
 
 
 
-**2018-05-14 20:09 UTC+2 @FabLab NV** How do I continue with the robot. I guess I could do the NN. Theat is one of the things that I actually have on my thinkpad, and that I don't need electronics to work on. I do also want to extend the limbs a bit. Just because of aesthetics. But I can always do that. Could I create an extremely simple fake data set? Simply a csv with a few ... The network is a RNN trained by reinforcement learning. No answers. I don't know how it should output. 
+**2018-05-14 20:09 UTC+2 @FabLab NV**
+How do I continue with the robot. I guess I could do the NN. Theat is one of the things that I actually have on my thinkpad, and that I don't need electronics to work on. I do also want to extend the limbs a bit. Just because of aesthetics. But I can always do that. Could I create an extremely simple fake data set? Simply a csv with a few ... The network is a RNN trained by reinforcement learning. No answers. I don't know how it should output. 
 
 
-**2018-04-27 00:38 UTC+2 @Chilhood Home** I have put together the complete fusion model with all legs and i have been rendering. I seem to like the light grey color best, although carbon fiber still looks dope.  
+**2018-04-27 00:38 UTC+2 @Chilhood Home**
+I have put together the complete fusion model with all legs and i have been rendering. I seem to like the light grey color best, although carbon fiber still looks dope.  
 
 I also got the 3 servos moving together, and read the registers, like present position. Using dynamixel workbench in arduino ide, i need to use device 3 for communicationg through opencm485 and use the string and not adddres for the registers. 
 
 ![](https://github.com/LasseBoerresen/Mayday/blob/master/media/final_high_standing_carbon.png)
 
-**2018-04-26 13:17 UTC+2 @Home** Just got the entire silver leg assembled. Much better. It is just so satisfying to screw things together that just fit the first time. Also, the dynamixel xl430 attrap with rotation worked perfectly. Now I just need to buy some more screws in elextra. They have boxes with 2 and 2.5 mm
+**2018-04-26 13:17 UTC+2 @Home**
+Just got the entire silver leg assembled. Much better. It is just so satisfying to screw things together that just fit the first time. Also, the dynamixel xl430 attrap with rotation worked perfectly. Now I just need to buy some more screws in elextra. They have boxes with 2 and 2.5 mm
 
 The electronics does not fit perfectly inside, but I can just destroy some walls. 
 
@@ -120,7 +157,8 @@ To do:
 - Embed cables inside femur
 
 
-**2018-04-25 14:25 UTC+2 @Labitat** Just soldered opencm9.04 to connect to opencm485. Hopefully I can now move the leg. I have been working a lot the past week, just forgot to log :( I designed the robot body, with room for all electronics and everything. 
+**2018-04-25 14:25 UTC+2 @Labitat**
+Just soldered opencm9.04 to connect to opencm485. Hopefully I can now move the leg. I have been working a lot the past week, just forgot to log :( I designed the robot body, with room for all electronics and everything. 
 
 ![](https://github.com/LasseBoerresen/Mayday/blob/master/media/IMG_20180425_143109.jpg)
 
@@ -133,12 +171,14 @@ To do
 - 0.8mm fillet on all body and leg screwholes Fits better with my design style. Also in earholes. Also on Dynamixel cutouts. Just Everywhere!
 
 
-**2018-04-19 13:45 UTC+2 @home** Went to 3d printing course sunday, and printed a grey version of the coxa with proper hole dimensions. also updated holes on tibia. I had troubles printing using my slic3r version, but an update worked. It seems from reseach that the underside will always be ugly, but could be better with a complete layer of support to push against. 
+**2018-04-19 13:45 UTC+2 @home**
+Went to 3d printing course sunday, and printed a grey version of the coxa with proper hole dimensions. also updated holes on tibia. I had troubles printing using my slic3r version, but an update worked. It seems from reseach that the underside will always be ugly, but could be better with a complete layer of support to push against. 
 
 Today I found the schematics for the xl430 connecotors. But I still cannot connect using the opencm904 alone. I will try to solder the opencm485. I succeded to connect to xl320 using roboplus, so it is not the connection or the board. 
 
 
-**2018-04-10 11:10 UTC+2 @home** Finished drilling out holes in coxi and tibia and assembling the leg. As I suspected, rigid link screws are bigger, 3mm/4mm to be exact. the others are 2/3.5. Also the screws should be longer and of better steel. And Torx. The head get destroyed too easily. 
+**2018-04-10 11:10 UTC+2 @home**
+Finished drilling out holes in coxi and tibia and assembling the leg. As I suspected, rigid link screws are bigger, 3mm/4mm to be exact. the others are 2/3.5. Also the screws should be longer and of better steel. And Torx. The head get destroyed too easily. 
 
 I learned that the coxa has to be more precisely level, otherwise the coxa servo will not be level. A better precision is gonna be worth gold for holes in the future. 
 
@@ -147,17 +187,20 @@ To do:
 - buy connectors for expansion board.
 
 
-**2018-04-10 11:45 UTC+2 @work** Finished all leg components for printing, and printed 1 leg. Just needt to drill out holes and print them. Printing on the side is the best for tibia, because of its curvature, otherwise one end will be quite weak. The two other parts can be printed flat. Maybe tibia can be printed with middel arch up, then no end will be completely vaulnerable, and it will not be week around the screw holes. Then it will look better as well. 
+**2018-04-10 11:45 UTC+2 @work**
+Finished all leg components for printing, and printed 1 leg. Just needt to drill out holes and print them. Printing on the side is the best for tibia, because of its curvature, otherwise one end will be quite weak. The two other parts can be printed flat. Maybe tibia can be printed with middel arch up, then no end will be completely vaulnerable, and it will not be week around the screw holes. Then it will look better as well. 
 
 
-**2018-04-09 09:00 UTC+2 @work** Added ring to detailed area of coxa, gives better transition. Added mounting holes to all elements. 
+**2018-04-09 09:00 UTC+2 @work**
+Added ring to detailed area of coxa, gives better transition. Added mounting holes to all elements. 
 
 To do:
 - Buy longer 2mm bolts for horns and body, maybe not 2mm for body, for stronger connections
 - Cut out holes for bolts in cox, femur and tibia using proper cut, not chamfer, it is not perpendicular to hole. 
 
 
-**2018-04-06 15:15 UTC+2 @work** Got  my 3 new XL-430-w250T dynamixels, and they seem legit!  Cables a bit too long for my use, should order som shorter ones. Or make the Tibia longer. Turns out I shoud remember the 4 screwholes on the femur. I need to center the hole such that the entire horn is covered and screwable. I don't want to have the femur cover the volume of the horn, it compromises the convexity of the part, making it harder to make in carbon fiber. The femur should be printed flat side down, for better adhesion and prettier outward facing side. I like the printing pattern it gets. 
+**2018-04-06 15:15 UTC+2 @work**
+Got  my 3 new XL-430-w250T dynamixels, and they seem legit!  Cables a bit too long for my use, should order som shorter ones. Or make the Tibia longer. Turns out I shoud remember the 4 screwholes on the femur. I need to center the hole such that the entire horn is covered and screwable. I don't want to have the femur cover the volume of the horn, it compromises the convexity of the part, making it harder to make in carbon fiber. The femur should be printed flat side down, for better adhesion and prettier outward facing side. I like the printing pattern it gets. 
 
 I really want to just order the rest of the motors. I will test them first, but Having an entire robot is a big motivation for me, even though It wont be able to move. I should probably order a spare as well. 
 
@@ -178,25 +221,30 @@ To do:
 
 
 
-**2018-04-03 01:00 UTC+2 @home** Finally got back to modelling in fusion just in the last evening of the easter holiday. Redesigned the tibia to be more friendly and without wings. The missing wings makes it more narrow, but the symmetric femurs is a win. Now I need to reconfigure the joits for the leg assembly, because it mounts directly to the dynamixel now. With screws trough the face i guess. In the future, those screwholes could be plugged with a 3d printed cover. 
+**2018-04-03 01:00 UTC+2 @home**
+Finally got back to modelling in fusion just in the last evening of the easter holiday. Redesigned the tibia to be more friendly and without wings. The missing wings makes it more narrow, but the symmetric femurs is a win. Now I need to reconfigure the joits for the leg assembly, because it mounts directly to the dynamixel now. With screws trough the face i guess. In the future, those screwholes could be plugged with a 3d printed cover. 
 
 Also, finally dynamixel workbench 2.x was downloadable from apt-get. 
 
 
-**2018-03-10 17:48 UTC+1 @home** Finished simple box urdf, and it can be visualized in RVIZ. Now I need to add transmissions in order to simulate in gazebo.
+**2018-03-10 17:48 UTC+1 @home**
+Finished simple box urdf, and it can be visualized in RVIZ. Now I need to add transmissions in order to simulate in gazebo.
 
 
-**2018-03-01 15:38 UTC+1 @work** I tried debugging urdf_sim_turtorial R2D2, but it still behaves slowly like a feather. Now I am building my own hexapod urdf model. Testing it early. I am thinking, for the sake of rnn training for walking simulation, as few elements as possible is desireable, but having motors is probably good, given it changes weight distribution significantly. 
+**2018-03-01 15:38 UTC+1 @work**
+I tried debugging urdf_sim_turtorial R2D2, but it still behaves slowly like a feather. Now I am building my own hexapod urdf model. Testing it early. I am thinking, for the sake of rnn training for walking simulation, as few elements as possible is desireable, but having motors is probably good, given it changes weight distribution significantly. 
 
 I should take robot vacation 9 days  before may. Maybe order a 3d-printer beforehand. Order servos. All 18? 18*350 = 6300dkk. Printer = 6000. RPi 3B = 250. CM485 = 300. Bolts. 3 cell battery = 11.1V.
 
 
 
 
-**2018-03-01 15:38 UTC+1 @work** Researched opencat yesterday, but was not particularly impressed. Some good comparison though. Found Aracna, https://www.youtube.com/watch?v=cIa00q6keXI, beautiful fully 3d printed design, joints and all, just not much range of motion, and the lever design is limited, however, so are human limbs, I cannot bend my knee or arm more than +- 60 deg. But I again decided to go for simple, mechanically and kinetically, with motors in the joints. I also found TITAN-XIII : Sprawling-type Quadruped Robot https://www.youtube.com/watch?v=xuSAidTF5Jk, with very fast dual spectra tendons and carbon fiber tube legs. 
+**2018-03-01 15:38 UTC+1 @work**
+Researched opencat yesterday, but was not particularly impressed. Some good comparison though. Found Aracna, https://www.youtube.com/watch?v=cIa00q6keXI, beautiful fully 3d printed design, joints and all, just not much range of motion, and the lever design is limited, however, so are human limbs, I cannot bend my knee or arm more than +- 60 deg. But I again decided to go for simple, mechanically and kinetically, with motors in the joints. I also found TITAN-XIII : Sprawling-type Quadruped Robot https://www.youtube.com/watch?v=xuSAidTF5Jk, with very fast dual spectra tendons and carbon fiber tube legs. 
 
 
-**2018-02-28 00:00 UTC+1 @armchair** Followed ros tf add transform tutorial. Went in to debug the code, because the turtle was behaving weirdly, because the transform message was also weird. Turns out it was because I was sending both the static and the dynamic transform simultaneously. At least I got my hands dirty, and learned much more as a consequence. 
+**2018-02-28 00:00 UTC+1 @armchair**
+Followed ros tf add transform tutorial. Went in to debug the code, because the turtle was behaving weirdly, because the transform message was also weird. Turns out it was because I was sending both the static and the dynamic transform simultaneously. At least I got my hands dirty, and learned much more as a consequence. 
 
 And now I just finished the tf2 tutorials, including past transforms and quaternions, even though I still don't get how they work, but at least I understand that multiplying quartenions rotates from source to target. And they can be calculated from RPY values. 
 
@@ -204,10 +252,12 @@ Todo:
 - Start ROS urdf tutorials for setting up Mayday! http://wiki.ros.org/urdf/Tutorials
 
 
-**2018-02-26 16:43 UTC+1 @work** Yesterday I got the gazebo lazerscanner tutorial to work, creating a world.sdf, defining a model with sensors and api for ros, so the speed of the rotational joint could be controlled externally. Basically, this could be used to control an entire robot, however, using a ros urdf and converting it to a sdf is probably better. Therefore, I continued with the ros tutorials for gazebo, but these referenced the ros toturials themselves, which in turn had the tf(transform frame) tutorials as prerequisites. Thus i began there, but was too tired to get much out of it. I researched a bit about quarternions, which tf2 uses, but I still do not entirely grasp how they are used for 3d rotation. Neither why a R4 vector is needed, not just at R3. It is something about rotating around a 3d vector. 
+**2018-02-26 16:43 UTC+1 @work**
+Yesterday I got the gazebo lazerscanner tutorial to work, creating a world.sdf, defining a model with sensors and api for ros, so the speed of the rotational joint could be controlled externally. Basically, this could be used to control an entire robot, however, using a ros urdf and converting it to a sdf is probably better. Therefore, I continued with the ros tutorials for gazebo, but these referenced the ros toturials themselves, which in turn had the tf(transform frame) tutorials as prerequisites. Thus i began there, but was too tired to get much out of it. I researched a bit about quarternions, which tf2 uses, but I still do not entirely grasp how they are used for 3d rotation. Neither why a R4 vector is needed, not just at R3. It is something about rotating around a 3d vector. 
 
 
-**2018-02-23 17:22 UTC+1 @home** What is the goal? Up high it is to satisfy a need. Just below, it is to navigate to a desired location, either nest or person or exploratory point. From that goal point, a trajectory is planned, with intermediate goal points in space-time, defining a movement speed. All this is for the body. For May as a whole. It results in changing body movement speed goals, both xy and psi. Those high level body goals must then be translated to feet movements. Thus the main input is delta_x_goal, delta_y_goal, delta_psi_goal. Does it need the current delta_x, delta_y and delta_psi? It needs to know what the state is. In the case of arcade game, the current state was unavoidable. It was part of the features. Inputs should help to take decisions for what to do. Where to move each foot. That depends on the current body position. What if an external force changes the speed. How to react to someone pushing the robot sideways. That is more of a global trajectory planning problem. May needs to realize something has changed. In basic mode, she treads blindly. She knows her phi and theta body orientation, because of gravity, but psi and xyz are more difficult. Sure, we have compass. She has gyroscope and accelerometer, so if something happens, she knows, but how is she to react? she needs current state as input, because not only internal actions change the state, also external forces could apply. It is not just a static translation from start pose to goal pose, but active time-space planning. 
+**2018-02-23 17:22 UTC+1 @home**
+What is the goal? Up high it is to satisfy a need. Just below, it is to navigate to a desired location, either nest or person or exploratory point. From that goal point, a trajectory is planned, with intermediate goal points in space-time, defining a movement speed. All this is for the body. For May as a whole. It results in changing body movement speed goals, both xy and psi. Those high level body goals must then be translated to feet movements. Thus the main input is delta_x_goal, delta_y_goal, delta_psi_goal. Does it need the current delta_x, delta_y and delta_psi? It needs to know what the state is. In the case of arcade game, the current state was unavoidable. It was part of the features. Inputs should help to take decisions for what to do. Where to move each foot. That depends on the current body position. What if an external force changes the speed. How to react to someone pushing the robot sideways. That is more of a global trajectory planning problem. May needs to realize something has changed. In basic mode, she treads blindly. She knows her phi and theta body orientation, because of gravity, but psi and xyz are more difficult. Sure, we have compass. She has gyroscope and accelerometer, so if something happens, she knows, but how is she to react? she needs current state as input, because not only internal actions change the state, also external forces could apply. It is not just a static translation from start pose to goal pose, but active time-space planning. 
 
 Leg joint positions translate directly to foot position, so maybe it should just plan joint twists? It should know joint torque usage, current joint speed. If this is suddenly different than expected, it should react. But how? Imagine walking blindly. You feel a greater torque in one leg, for a given goal foot position, probably something is obstructing you movement, thus stop moving. Reeavluate you world map. 
 
@@ -227,7 +277,8 @@ RNN output:
 - joint twist
 
 
-**2018-02-23 17:22 UTC+1 @work** Foot position trajectory should be optimized also for accuracy, speed, and overshoot. It should reach it's position, but do so with a certain speed. Not necessarily zero, the ground can take a beating, and so can the limbs, but how hard to hit depends on how softly to maneuver. 
+**2018-02-23 17:22 UTC+1 @work**
+Foot position trajectory should be optimized also for accuracy, speed, and overshoot. It should reach it's position, but do so with a certain speed. Not necessarily zero, the ground can take a beating, and so can the limbs, but how hard to hit depends on how softly to maneuver. 
 
 If motion planning includes both relative and absolute xyztpr, it could technically jump and crouch. Body relative to world, legs relative to body. But how does it plan location of bodyparts? As relative to body? What if it was to step over a box. Does it move body up relatively... I guess there is not really a relative z for body. It is more of a preferred z. A home-height. 
 
@@ -235,7 +286,8 @@ Todo:
 - Train RNN foot trajectory planning given optimization goals. It should plan in time-space domain, but optimize for certain criteria (speed, energy, gentleness). It should trains against motor constraints of speed and torque. Against real inertias. 
 
 
-**2018-02-23 10:11 UTC+1 @work** I learned that cm904 cannot communicate faster than 1MBaud. openCR goes upto 4.5. Only USB2Dynamixel goes higher, but needs a separate power source. I don't need to optimize communication speed rigth now though. I do need the right controller and the right cables to interface with xl430 though. Still unsure. I think i need the 485 expansion board, but my servos are only ttl. Can't I just get the right molex connectors?
+**2018-02-23 10:11 UTC+1 @work**
+I learned that cm904 cannot communicate faster than 1MBaud. openCR goes upto 4.5. Only USB2Dynamixel goes higher, but needs a separate power source. I don't need to optimize communication speed rigth now though. I do need the right controller and the right cables to interface with xl430 though. Still unsure. I think i need the 485 expansion board, but my servos are only ttl. Can't I just get the right molex connectors?
 
 Went through dynamixel_workbench position_controller tutorial, all there was was a launch file with communication/movement parameters. Positions were published to a ros service, with unit, id and value, e.g 'rad 5 0.4'. Dynamixel information was read from a topic, temperature, position, speed, torque. I do feel like this is not particularly efficient. Like, I would rather query for specific things myself, at a specific sample rate. It seems the dynamixel-SDK is more reliable in itself. Just create a ros service for control and topic for my info. Create connection function with ping etc. I want to train natural movement of a limb to a position. Feedback comes from simulation, with truth values of final position and values for torque based on inertia collisions. Then I want to train walking/moving body in XYZ and PhiThetaRho. I am thinking to have input as leg endeffector goal_position, goal speed
 
@@ -252,10 +304,12 @@ Todo:
 - 
 
 
-**2018-02-19 22:00 UTC+1 @home** I installed raspberian on my RPi. Tried hard to scrape data from oreo website, but they use javascript, so i would need a real browser. I also tried connecting ethernet from my windows laptop, but without success. Maybe i should have restarted my pc. But I think the idea is not even good anymore. A physical box with light. 
+**2018-02-19 22:00 UTC+1 @home**
+I installed raspberian on my RPi. Tried hard to scrape data from oreo website, but they use javascript, so i would need a real browser. I also tried connecting ethernet from my windows laptop, but without success. Maybe i should have restarted my pc. But I think the idea is not even good anymore. A physical box with light. 
 
 
-**2018-02-16 10:05 UTC+1** Just showed my robot at work, did a render. I have the feeling it is too aggressive. Maybe I should round off the dorsal fin, round the toe for polyurethane pad. Remove spine? I like how femur and tibian fits together, both curve and bracket, Maybe I can make it even more apparent. And the glossy carbon fiber is too bling bling. It will be matte plastic for now. But what colour? Red? I always liked charcoal black. 
+**2018-02-16 10:05 UTC+1**
+Just showed my robot at work, did a render. I have the feeling it is too aggressive. Maybe I should round off the dorsal fin, round the toe for polyurethane pad. Remove spine? I like how femur and tibian fits together, both curve and bracket, Maybe I can make it even more apparent. And the glossy carbon fiber is too bling bling. It will be matte plastic for now. But what colour? Red? I always liked charcoal black. 
 
 Todo:
 - Do inertia calculation to evaluate body/limb size. It might be too big for now. 
@@ -267,7 +321,8 @@ Note:
 - XM430-250 is fastest and stronges for the money (see trossen robotics chart), not as efficient as XH, won't last as long. 
 
 
-**2018-02-16 10:05 UTC+1** Spent last night at FabLab NV, tweaking the leg design. Ended up with an assebled leg, with mockup body. I added u-indentation in tibia, for mounting on xm430, though I do not need it for xl430, i should remove it again, for strength in the plastic. I ended up with using mirrored I-type design for femur and coxa. Transversal rigidity should be fine when bolted to xl43. though mostly only two mount holes are used, 3 would be better, but with close surface contact on each side of the mounting holes  and suffucient bolt tension, warp should be negligible. 
+**2018-02-16 10:05 UTC+1**
+Spent last night at FabLab NV, tweaking the leg design. Ended up with an assebled leg, with mockup body. I added u-indentation in tibia, for mounting on xm430, though I do not need it for xl430, i should remove it again, for strength in the plastic. I ended up with using mirrored I-type design for femur and coxa. Transversal rigidity should be fine when bolted to xl43. though mostly only two mount holes are used, 3 would be better, but with close surface contact on each side of the mounting holes  and suffucient bolt tension, warp should be negligible. 
 
 Todo:
 - Align femur servo parametrically in height with coxa servo. 
@@ -279,7 +334,8 @@ Idea:
 - fiberglass components are end level design features. To begin with, prusa pla printing is fine, then 3d print huset finer print in nylon or something. Perfect design by prototyping first. 
 
 
-**2018-02-15 10:25 UTC+1** Spent all evening and all night until 04:00 modelling the tibia and femur. A tutorial on youtube showed me that holding alt in sculpt environment extrudes a profile, making it much more obvious how to sculpt complex shapes using rectangular faces. I am still not really happy with the tibia. It is too complex maybe. And the femur, I need to rework it. Maybe a more simple curve. Maybe not having the center line. Maybe each bracket should not be height-symmetrical, but give a more shell like appearance. Maybe I should revisit the flat-end design, piston looking, bolted to bottom of dynamixel. I want concealment ...
+**2018-02-15 10:25 UTC+1**
+Spent all evening and all night until 04:00 modelling the tibia and femur. A tutorial on youtube showed me that holding alt in sculpt environment extrudes a profile, making it much more obvious how to sculpt complex shapes using rectangular faces. I am still not really happy with the tibia. It is too complex maybe. And the femur, I need to rework it. Maybe a more simple curve. Maybe not having the center line. Maybe each bracket should not be height-symmetrical, but give a more shell like appearance. Maybe I should revisit the flat-end design, piston looking, bolted to bottom of dynamixel. I want concealment ...
 
 Idea:
 - Flatten the inside of the tibia bracket. 
@@ -289,7 +345,8 @@ Todo:
 - Write summary of development log
 
 
-**2018-02-14 22:16 UTC+1** I just talked to dad. He helped me be more certain about structural strength. 
+**2018-02-14 22:16 UTC+1**
+I just talked to dad. He helped me be more certain about structural strength. 
 
 Idea:
 - Vary material thickness depending on required strength. Yes, my profile is wider than tall, when I need the opposite, but aesthetics makes me want to have it wide. So I just decrease the material thickness in the sides. 
@@ -298,7 +355,8 @@ Idea:
 - Use foam tips for feet, to keep weight down, but still dampen sound and maximize friction.    
 
 
-**2018-02-14 14:15 UTC+1** I Have a hard time not thinking about fiber constructing tibia and femur. I should consult dad. I am wondering how strength works. Is a cylindrical shell the strongest in x-y bending? Should it be wider if I only care about y bending? What does sandwiching do? Do I need a lattice inside? To keep surfaces from deforming? What I am saying, is that I would have a taller, rather than wide leg, to not bend in y axis. I want the surface look though. Anyway, the tibia never breaks. Coxa takes the biggest strain. Or does it? It needs to move the biggest inertia when accelerating the leg. Or when applying force to the leg. I am a bit unsure. I should draw the force diagram. 
+**2018-02-14 14:15 UTC+1**
+I Have a hard time not thinking about fiber constructing tibia and femur. I should consult dad. I am wondering how strength works. Is a cylindrical shell the strongest in x-y bending? Should it be wider if I only care about y bending? What does sandwiching do? Do I need a lattice inside? To keep surfaces from deforming? What I am saying, is that I would have a taller, rather than wide leg, to not bend in y axis. I want the surface look though. Anyway, the tibia never breaks. Coxa takes the biggest strain. Or does it? It needs to move the biggest inertia when accelerating the leg. Or when applying force to the leg. I am a bit unsure. I should draw the force diagram. 
 
 I still want to 3d print the prototypes. I have to try the ones at fablab. Just to practise, see what I want to buy. If I wan't to buy. I could test on fablab, then send final version to 3dHubs or 3dprinthuset. I am wondering how to best do fiberglass tibia, to get a smooth surface finish, it should have a negative mould, one for underside with downward wings, one for topside, each convex for removal. But how are they seamlessly combined? How do we make zoom8s? 
 
@@ -307,13 +365,15 @@ Last night I researched difference between fiberglass, carbon fiber and kevlar. 
 Do I even wan't stiffness in the limbs? Don't I more want strength. I do not care much if they move a bit. 
 
 
-**2018-02-12 23:30 UTC+1** I have been messing with Fusion 360 sculpture sinc 1800. I finally got the form I want. That bony structure. Firs step was to undestand that a speheres points needed to be welded. Thereafter that the shape is simply defined by its points. Or is it. Scaling edges gives special curvature. Getting an edge on the edge of the "wings", kept it the right shape. I like the spine on both sides. Gives it a stronger look. But a flat underside could be nice too. A simpler look. 
+**2018-02-12 23:30 UTC+1**
+I have been messing with Fusion 360 sculpture sinc 1800. I finally got the form I want. That bony structure. Firs step was to undestand that a speheres points needed to be welded. Thereafter that the shape is simply defined by its points. Or is it. Scaling edges gives special curvature. Getting an edge on the edge of the "wings", kept it the right shape. I like the spine on both sides. Gives it a stronger look. But a flat underside could be nice too. A simpler look. 
 
 Idea:
 - Built tibia bracket into wings of dorsal part. But should it go out, then in then down, or simply out down? How should those edges exist in the sculpt? I guess I should add extra, not start with symmetric ones all over the sphere. 
 
 
-**2018-02-12 09:20 UTC+1** I messed around with Fusion, watched tutorials for sculpt (Designing the Fusion F logo and a hose handle), extruding my tibia, trying to loft it, with ok results, but loft seems rather linear. I could design a curve, perpendicular, for the sweeep to follow. I don't know how to make it taper into a soft point though. Maybe in the patch environment. Using scupture mode, could make sense, since the design is mostly 
+**2018-02-12 09:20 UTC+1**
+I messed around with Fusion, watched tutorials for sculpt (Designing the Fusion F logo and a hose handle), extruding my tibia, trying to loft it, with ok results, but loft seems rather linear. I could design a curve, perpendicular, for the sweeep to follow. I don't know how to make it taper into a soft point though. Maybe in the patch environment. Using scupture mode, could make sense, since the design is mostly 
 for aesthetic purpose. However, I find it hard to get it to do what I want, at least by using the built in shapes, like a cylinder or a box. Maybe I need the faces. Or maybe I should use the points more. Move them to where I want them. By defining intermediary points, that should not move, like the curve at the bottom of the Fusion F, I could get the curves I want. As they say, KISS, if I want a curve at a point, use a single edge. Each edge can actually be configured in terms of sharpness like a spline point. One important feature as well, is the ability co combine shapes. If I design an organic tibia, I can cut the rotational Cylinder from it. And add the mount bracket. The mount bracket should look organic as well. At least in the way it connects to the tibia. Use fillet to get that seam smooth. 
 
 Idea:
@@ -323,16 +383,19 @@ Idea:
 I should just go ahead and order my 3 motors. I want to print to them. I want to code to them. I need extra cables and different connectors on cm9.04. 
 
 
-**2018-02-11 15:30 UTC+1** I spent a long time on the markforged blog, they have great articles about 3d printing. Especially one bout head set thread inserts or embedded nuts. Not really something for now, but maybe I can request it through 3dhubs. 
+**2018-02-11 15:30 UTC+1**
+I spent a long time on the markforged blog, they have great articles about 3d printing. Especially one bout head set thread inserts or embedded nuts. Not really something for now, but maybe I can request it through 3dhubs. 
 
 Idea:
 - Cast cat polyurethane(known from skate wheels) on tibia tips, to get great grib and not sound. Could be "overprinted", that is printed around a part placed in the printer.   
 
 
-**2018-02-11 13:15 UTC+1** Drawing the tibia, wanting to mount 'around' the servo, however, I will keep it simple for now. Found mounting diagrams, how to screw into dynamixel x430 here: http://www.robotis.us/x-series/. Basically all holes on outer side and servo horns are threaded. Still not sure about XL430 servo horn. Problems with CFF printing 3mm minimum, it is ok for servo horn fork (ring would probably be stronger, but harder to mount), but what about screw holes then. If they are not printed, but simply drilled, yes the strengths of fibres will be compromized, but not much, and the entire piece will be much stronger itself. 
+**2018-02-11 13:15 UTC+1**
+Drawing the tibia, wanting to mount 'around' the servo, however, I will keep it simple for now. Found mounting diagrams, how to screw into dynamixel x430 here: http://www.robotis.us/x-series/. Basically all holes on outer side and servo horns are threaded. Still not sure about XL430 servo horn. Problems with CFF printing 3mm minimum, it is ok for servo horn fork (ring would probably be stronger, but harder to mount), but what about screw holes then. If they are not printed, but simply drilled, yes the strengths of fibres will be compromized, but not much, and the entire piece will be much stronger itself. 
 
 
-**2018-02-11 13:00 UTC+1** Yesterday I spent the morning researching MIT cheeta and BostonDynamics SpotMini, both electric and very quiet, BD used to be hydrolic and very energy inefficient. Reading about these made me wanting to do a tendon design to reduce limb moment of energtia. Also made me want to use wide gap radius brushless motors, for greater torque density(see MIT cheeta article). However, I should keep everyting simple(and cheap) in the 1.0 prototyping phase. 
+**2018-02-11 13:00 UTC+1**
+Yesterday I spent the morning researching MIT cheeta and BostonDynamics SpotMini, both electric and very quiet, BD used to be hydrolic and very energy inefficient. Reading about these made me wanting to do a tendon design to reduce limb moment of energtia. Also made me want to use wide gap radius brushless motors, for greater torque density(see MIT cheeta article). However, I should keep everyting simple(and cheap) in the 1.0 prototyping phase. 
 
 Today, I researched CFRP CFF from Markforged performance comparisons and concluded that there is no real alternative. I still haven't found a good comparison with actual handmade epoxy carbon fiber parts, but using them is not an option anyway. At least not for detailed parts. Maybe using 3d printed molds, creating carbon fiber and epoxy at dads place. But this is so much more complicated and time consuming. Good 'bonding' experience thought :P. Learned good fundamentals from https://markforged.com/high-strength-3d-printing-how-to-use-isotropic-fill-part-2/ both part 1 and 2. About how Marforged Eiger software creates isortropic layers each 45 degrees apart. And how using a sandwich contstruction with honeycomb filler material can be the optimal weight to strenght aproach, similar to an I-beam. Also, I learned why an I-beam is the strongest profile against bending, relative to weight, using a single material construction, such as steel or plastic. CFF parts have design constraints. 3mm thickness, if fiber is to be laid out, 0.8mm details of plastic. Fiber is placed layerwise, so whic direction is z-direction should be designed-in.  
 
@@ -343,7 +406,8 @@ Question:
 - How does strength work i different axis of CFF construnctions? Using sandwich, you do get high stiffness on the z-axis. What about the other axi?
 
 
-**2018-02-09 23:00 UTC+1** I researched the MIT cheeta, found a great paper, but I need to buy it to read it. It is on mechanical design principles for the cheeta robot, which is all about energy optimization. A big energy water was limb inertia, thus they removed the wrist motor, simply coupled tibian and foot bone, with a flexible tendon, essentially a spring. Maybe a spring in the foot would be a good Idea?. And they added coaxial motors for hip and knee motors, with a stiff tendon to move kneejoint from the hip joint position, getting very low weight limbs. 
+**2018-02-09 23:00 UTC+1**
+I researched the MIT cheeta, found a great paper, but I need to buy it to read it. It is on mechanical design principles for the cheeta robot, which is all about energy optimization. A big energy water was limb inertia, thus they removed the wrist motor, simply coupled tibian and foot bone, with a flexible tendon, essentially a spring. Maybe a spring in the foot would be a good Idea?. And they added coaxial motors for hip and knee motors, with a stiff tendon to move kneejoint from the hip joint position, getting very low weight limbs. 
 
 I also reserched continus fiber fillament 3d printing from markforged, with is the real deal. They Print compoisit parts, and sell printers, with print services available in germany. Dope. Combination of nylon and actual carbon fiber. 10 time the strength and stiffness. at least. 
 
@@ -355,10 +419,12 @@ Idea:
 - User hex structure inside features to reduce weight. 
 
 
-**2018-02-09 10:00 UTC+1** Started 3d drawing yesterday. cm9.04 and base plate. Spent most time just figureing out Fusion 360. Had problems with the hole tool and sketching, but figured it out. I decided to do the two level thorax design, with flat  plates. Simply for simplicty. Stiffness should be good, since the pillars are bolted dynamixels. Should just be plastic. I do want some 3d shape ideally though. I wan't to just build simple blocky legs, to get the general assembly. Then each part can be modified, optimized. I want the servos to be encapsulated. I wan't the femur and tibian both to be 2->1, for a more organic look and for weight optimization of the tibia, not having to move itself. The Tibia can be extremely light weight and accelerate inprohibited. The downside is that I cannot do the exteded shield like design of Dimitri. I can, with the extension design, however, with top spike, 180 is the maximum, so L movements of the leg will be impossible, but who needs it. Hum,am legs cand to more than 180 either. I want the bone-like membrane shield extrusions on the legs. African shield like. 
+**2018-02-09 10:00 UTC+1**
+Started 3d drawing yesterday. cm9.04 and base plate. Spent most time just figureing out Fusion 360. Had problems with the hole tool and sketching, but figured it out. I decided to do the two level thorax design, with flat  plates. Simply for simplicty. Stiffness should be good, since the pillars are bolted dynamixels. Should just be plastic. I do want some 3d shape ideally though. I wan't to just build simple blocky legs, to get the general assembly. Then each part can be modified, optimized. I want the servos to be encapsulated. I wan't the femur and tibian both to be 2->1, for a more organic look and for weight optimization of the tibia, not having to move itself. The Tibia can be extremely light weight and accelerate inprohibited. The downside is that I cannot do the exteded shield like design of Dimitri. I can, with the extension design, however, with top spike, 180 is the maximum, so L movements of the leg will be impossible, but who needs it. Hum,am legs cand to more than 180 either. I want the bone-like membrane shield extrusions on the legs. African shield like. 
 
 
-**2018-02-07 10:15 UTC+1** Researched SoC boards yesterday, rediscovered nVidia Jetson TX2, but it is 500 USD, and need extensive ports as well. Then I found Intel Joule, a very powerful RPi.
+**2018-02-07 10:15 UTC+1**
+Researched SoC boards yesterday, rediscovered nVidia Jetson TX2, but it is 500 USD, and need extensive ports as well. Then I found Intel Joule, a very powerful RPi.
 
 I decided to move from Lumos to Mayday. My head is on hexapods. Instead of a lamp, just do the first leg! I will still use the cheap servos to test, even build the entire robot. They will break, not the expensive ones. When the robot has been field tested, then I can add the good servos. I can still test movements, especially with touch sensor on the foot. see if it can step until it has a certain torque or foot preassure. I want to draw the robot in 3d, to work on the design, and to have it in rvis and gazebo. Also OpenCM IDE has a new releasse https://github.com/ROBOTIS-GIT/OpenCM9.04/releases/tag/1.1.0
 
@@ -367,7 +433,8 @@ Todo:
 - install new OpenCM on ubuntu
 
 
-**2018-02-05 22:53 UTC+1** Initial commit of development log. Worked 4 hours at FLNV today. Bricked scapula servo. RIP. Probably by using ax18 control table. Installed Moveit Prerequisites from http://moveit.ros.org/install/source/ in catkin_ws. Movit seems to be good for creating twist topics, setting goal poses and joint goals. It does the whole motion planning aswell. Using dxlTosser on openCM9.04, I successfully connected a dynamixel to single_manager. By updating XL_320.device in kinetic/shara/dynamixel_workbench_toolbox, I was able to also control it to a big degree. Some specific features might be missing, such as PID, could not guess their key binding. Tried to recover bricked dynamixel using roboplus on windows, but it could not find the device. RIP. However, it works even better than dynamixel_workbench single manager, all features for xl-320 works. Even PID. Should keep I under 50, because here it oscillates. Small P is funny though, since it kindof acts as an overshoot and feather thing. Must still wait for the next workbench release for proper XL-320 support. I don't know why all the code for workbench is not found on github. device files e.g. 
+**2018-02-05 22:53 UTC+1**
+Initial commit of development log. Worked 4 hours at FLNV today. Bricked scapula servo. RIP. Probably by using ax18 control table. Installed Moveit Prerequisites from http://moveit.ros.org/install/source/ in catkin_ws. Movit seems to be good for creating twist topics, setting goal poses and joint goals. It does the whole motion planning aswell. Using dxlTosser on openCM9.04, I successfully connected a dynamixel to single_manager. By updating XL_320.device in kinetic/shara/dynamixel_workbench_toolbox, I was able to also control it to a big degree. Some specific features might be missing, such as PID, could not guess their key binding. Tried to recover bricked dynamixel using roboplus on windows, but it could not find the device. RIP. However, it works even better than dynamixel_workbench single manager, all features for xl-320 works. Even PID. Should keep I under 50, because here it oscillates. Small P is funny though, since it kindof acts as an overshoot and feather thing. Must still wait for the next workbench release for proper XL-320 support. I don't know why all the code for workbench is not found on github. device files e.g. 
 
 Todo:
 - I should follow dynamixel workbench controller tutorials next, to actually use python to interact with my dynamixels.
