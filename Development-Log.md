@@ -1,3 +1,11 @@
+**2019-11-28 14:30 UTC+1 @Nordhavn** I was researching how to wirelessly charge mayday from her nest. However, with raspberry pi 4 drawing 3w in idle mode, and standard wireless chargers maximum outputting 5w (info on rpi power consumption: https://www.tomshardware.com/reviews/raspberry-pi-4-b,6193.html), it would probably not work. I could try but. This article very well reviews a wurth 15w development kit, but it costs 1200+ dkk. https://www.element14.com/community/roadTestReviews/2558/l/wireless-power-design-kit-medium-power-review
+
+
+Anyway, for now, I can just tuck her in myself. I will just need a sligtly larger battery to compensate for more inconvinient chargint. 
+
+I was also thinking that her nest could be a near negative of her shape, with sloped sides, for easy locationing on top of the charging area.
+
+
 **2019-11-28 08:30 UTC+1 @Markmandsgade** I was looking at Single Board Compute yesterday, and it looks like nVidia Jetson nano is a really good candidate. It is much cheaper than its predecessors and it runs full ubuntu, with preinstalled ros. It is literally made for robotics. For an accelerometer, 10 axis from adafruit can be plugged directly to i2c connection on the board, see https://www.jetsonhacks.com/2015/04/23/inertial-measurement-unit-imu-part-ii/.  My biggest problem with it is its size. It is quite a bit taller and wider than raspberry pi. And maybe double the price.   
 
 After watching this comparison video, I am leaning towards the raspberry pi 4 for the first version. I am nowhere near using the gpu on the jetson, and it is almost twice the footprint, with the same cpu and ram. 
