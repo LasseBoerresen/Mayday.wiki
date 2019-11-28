@@ -1,3 +1,9 @@
+**2019-11-28 08:30 UTC+1 @Markmandsgade** I was looking at Single Board Compute yesterday, and it looks like nVidia Jetson nano is a really good candidate. It is much cheaper than its predecessors and it runs full ubuntu, with preinstalled ros. It is literally made for robotics. For an accelerometer, 10 axis from adafruit can be plugged directly to i2c connection on the board, see https://www.jetsonhacks.com/2015/04/23/inertial-measurement-unit-imu-part-ii/.  My biggest problem with it is its size. It is quite a bit taller and wider than raspberry pi. And maybe double the price.   
+
+After watching this comparison video, I am leaning towards the raspberry pi 4 for the first version. I am nowhere near using the gpu on the jetson, and it is almost twice the footprint, with the same cpu and ram. 
+
+for camera with lens, rs has this https://www.rs-online.com/designspark/new-raspberry-pi-camera-module-kits-and-lenses
+
 **2019-11-28 00:00 UTC+1 @Markmandsgade** I cleaned up my dynamixel code, created functions and added usage of the dynamixel controller dxl_write and dxl_read function that makes controlling a dynamixel a one liner, no matter how many bytes the command is. 
 
 I should however, abstract even further, sending joint goal position using ros, with a subscriber listening to a topic, then calling these dynamixel commands, if I am using the real robot, or sending on to gazobo if I am simulating. 
