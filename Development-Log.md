@@ -10,6 +10,7 @@ For a sleep mode for rp4, I could add the sleepypi hat, https://spellfoundry.com
 
 I could also just start with building nice spring loaded charging ports, what will connect to the underbelly of Mayday. Then I will not have power problems, but I will have connection problems. . Anyway, she is nowhere nere close to navigating around by her self, so there is no need for wirelesscharging, because she will never return home by herselv anyway. 
 
+For screws, i should buy from accu. Their website is the best. I want this https://www.accu.co.uk/en/cap-head-screws/152177-SSCF-M2-6-A2-BL, except that i need to double check the size and length and how many I need. 
 
 **2019-11-28 08:30 UTC+1 @Markmandsgade** I was looking at Single Board Compute yesterday, and it looks like nVidia Jetson nano is a really good candidate. It is much cheaper than its predecessors and it runs full ubuntu, with preinstalled ros. It is literally made for robotics. For an accelerometer, 10 axis from adafruit can be plugged directly to i2c connection on the board, see https://www.jetsonhacks.com/2015/04/23/inertial-measurement-unit-imu-part-ii/.  My biggest problem with it is its size. It is quite a bit taller and wider than raspberry pi. And maybe double the price.   
 
