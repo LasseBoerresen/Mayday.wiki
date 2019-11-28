@@ -12,6 +12,8 @@ I could also just start with building nice spring loaded charging ports, what wi
 
 For screws, i should buy from accu. Their website is the best. I want this https://www.accu.co.uk/en/cap-head-screws/152177-SSCF-M2-6-A2-BL, except that i need to double check the size and length and how many I need. 
 
+Robotis has released new dynamixel x (and pro +) motors. Especially the xl2 is interesting, combining 2 motors in 1, perfect for coxa motors. Except, htat then the motor will be movingm not the coxa joint. http://emanual.robotis.com/docs/en/dxl/x/2xl430-w250/
+
 **2019-11-28 08:30 UTC+1 @Markmandsgade** I was looking at Single Board Compute yesterday, and it looks like nVidia Jetson nano is a really good candidate. It is much cheaper than its predecessors and it runs full ubuntu, with preinstalled ros. It is literally made for robotics. For an accelerometer, 10 axis from adafruit can be plugged directly to i2c connection on the board, see https://www.jetsonhacks.com/2015/04/23/inertial-measurement-unit-imu-part-ii/.  My biggest problem with it is its size. It is quite a bit taller and wider than raspberry pi. And maybe double the price.   
 
 After watching this comparison video, I am leaning towards the raspberry pi 4 for the first version. I am nowhere near using the gpu on the jetson, and it is almost twice the footprint, with the same cpu and ram. 
