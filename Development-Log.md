@@ -2,6 +2,8 @@
 
 I should however, abstract even further, sending joint goal position using ros, with a subscriber listening to a topic, then calling these dynamixel commands, if I am using the real robot, or sending on to gazobo if I am simulating. 
 
+TODO I should be able to figure out the height of the body and the orientation, based on forward kinematics. I know the angle of each leg. If I assume a flat surface, I can fit at surface to the position of the toes, the lowest 3 will be the resting points (more than 3 may fit the fit). Then I can calculate backwards, what hight the body is at, and what angle. So I don't need IMU for now, even though it would be a good way to double check the values (think kalman filter). With this information, I could train the real robot to move its legs in order to orient its body. 
+
 **2019-11-11 21:47 UTC+1 @Markmandsgade** I should work on the interface between python and the robot/simulation. The more similar these are, the more likely it is that what is learned in simulation can be transferred to the robot. Also, the simulation could be calibrated to the real robot, using structured tests of acceleration etc. 
 
 Additionaly, I noted, that the physical robot should be improved several places. I need a separate access lit, so all structual screws does not need to be removed for access to the electronics. The femurs must be flattened on the inside, such that a better 4-screw connection can be made. On the body, the through holes for mounting the top to the servos should have more plastic, and probably longer screws. 
