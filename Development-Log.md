@@ -1,3 +1,9 @@
+**2019-11-29 07:00 UTC+1 @Markmandsgade**
+It seems like i really need to cool mayday down becaus of the rp4 power consumption. Probably vents on the belly and some big heatsink. https://www.youtube.com/watch?v=AVfvhEJ9XD0
+
+I really want to put touch sensor on her back. But maybe accelerometer or the microphones can detect it aswell. Especially with a nn for classifing the events. 
+
+
 **2019-11-28 22:00 UTC+1 @Markmandsgade**
 Screws for Mayday:
 
