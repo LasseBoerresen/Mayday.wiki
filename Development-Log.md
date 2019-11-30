@@ -1,5 +1,16 @@
 **2019-11-29 07:00 UTC+1 @Markmandsgade**
-It seems like i really need to cool mayday down becaus of the rp4 power consumption. Probably vents on the belly and some big heatsink. https://www.youtube.com/watch?v=AVfvhEJ9XD0
+Dora is here for python tuition. I will work on Mayday. 
+Todays TODO:
+- write at nn model that takes body position as input an outputs motor movements
+    - this is reinforcement learning. There are no labels. And actually, the output is not a leg position, but series of leg positions over time, to get to a series of body position over time. 
+    - The objective function is still how far the truth is from the goal. But how far the desired movement speed is from the true movement speed over time. Speed should be a setting though. The goal will always be a skalar (xyzrpy), but this can change. The speed will also be a scalar (xyzrpy) of how fast the goals should be reached.
+    - 
+- use moveit to get body position from leg position. Just assume lowest 3 legs to be on the floor.
+- make dataset of desired body position.
+ 
+
+**2019-11-29 07:00 UTC+1 @Markmandsgade**
+It seems like i really need to cool mayday down because of the rp4 power consumption. Probably vents on the belly and some big heatsink. https://www.youtube.com/watch?v=AVfvhEJ9XD0
 
 I really want to put touch sensor on her back. But maybe accelerometer or the microphones can detect it aswell. Especially with a nn for classifing the events. 
 
