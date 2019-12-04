@@ -1,5 +1,8 @@
+**2019-12-04 22:00 UTC+1 @Markmandsgade**
 Todo just just moveit to sample dynamixel data for real time estimation of body pose. With this I will have the goal of my nn.
 Then move legs to optimize goal
+
+Cleaned the code a bit
 
 
 **2019-11-29 07:00 UTC+1 @Markmandsgade**
