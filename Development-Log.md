@@ -1,3 +1,12 @@
+**2019-12-05 23:00 UTC+1 @Markmandsgade**
+I messed around with roslaunch, trying to get back to the simulated robot working. After fixing a few errors, it does work, though it fails to start sometimes, but then I just run it again. 
+
+It is nice to have rviz to show the robot state. I dont need gazebo to have this. It uses the states published and the xacro model I could publish those states directly from the dynamixels if I wanted. 
+
+I want to move towards the real robot. It is okay to work with the simulation, but my premise was that I could't train anything on the real robot, but now with my new goal of simply making the body move properly, I think I can. For that, I technically don't need any ros. It would be nice to use it, to abstract away controls and separate som stuff.
+
+I also found the mayday_control/scripts/motion_control.py script that seems to be a nice place to start for moveit forward kinematics because it already has the robot model imported.
+
 **2019-12-04 22:00 UTC+1 @Markmandsgade**
 Todo just just moveit to sample dynamixel data for real time estimation of body pose. With this I will have the goal of my nn.
 Then move legs to optimize goal
