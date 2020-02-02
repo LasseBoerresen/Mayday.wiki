@@ -1,3 +1,11 @@
+**2019-02-03 00:15 UTC+1 @Markmandsgade**
+reinstalled dynamixel_sdk using this link http://emanual.robotis.com/docs/en/software/dynamixel/dynamixel_sdk/library_setup/python_linux/. Now it imports as "import dynamixel_sdk" unlike before where there was an import error on "import dxl_sdk".  I don't understand how it used to work, and I hope it still works now.
+
+I have created a script "dynamixel publisher" to read periodically from dynamixels and publish to ros. Still neeeds the loop and the publisher part, but it has take all the dynamixel parts from "initiate_legs.py" and cleaned them up and put them all in a one class, dynamixel_controller. 
+
+I have also cleaned up motion_control.py, making it ready to be the main python script. 
+
+
 **2019-12-05 23:00 UTC+1 @Markmandsgade**
 I messed around with roslaunch, trying to get back to the simulated robot working. After fixing a few errors, it does work, though it fails to start sometimes, but then I just run it again. 
 
