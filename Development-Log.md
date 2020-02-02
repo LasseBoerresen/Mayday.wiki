@@ -6,6 +6,12 @@ I have created a script "dynamixel publisher" to read periodically from dynamixe
 I have also cleaned up motion_control.py, making it ready to be the main python script. 
 
 
+**2020-02-02 15:00 UTC+1 @b&w**
+Spent a long time finding my way back into the code. The right script is motion_crontrol.py which runs a robot object, which in its constructor does everyting to initialize the robot and start the indleing loop, waiting for body position commands. 
+
+TODO work through constructor, getting everything to work, initializing the legs through subscriber and publisher etc, all the way to running the nn in a loop. 
+
+
 **2019-12-05 23:00 UTC+1 @Markmandsgade**
 I messed around with roslaunch, trying to get back to the simulated robot working. After fixing a few errors, it does work, though it fails to start sometimes, but then I just run it again. 
 
