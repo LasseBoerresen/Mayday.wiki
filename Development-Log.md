@@ -1,3 +1,11 @@
+**2019-02-15 23:45 UTC+1 @Markmandsgade**
+Had a very productive day. Worked on mapping input and outputs from dynamixels to nn. Finished DxlController class. Still in progress using that class for feeding nn. 
+
+I was thinking a lot about how the reinforcement nn should train, in practise. What I arrived at was that is should run through training scenarios with a initial pose and a goal pose, with the loss function optimizing final distance to goal pos, elapsed time, energy spent i.e. integrated torque. To limit the robots speed of movement, i added thorax pos and ori speed limit as inputs. Maybe I should add joint max speeds as well, to limit limb flailing. Or would that follow from thorax limits. I am thinking these limits should be the maximum speeds per scenario.
+
+In real life, the robot will receive new goal positions constantly, combing from the global motion control algorithm. I wonder, how does this separation of control impact how the movements will look. An example is that the robot should be able to follow a face with its camera. Probably, most of the time the face only moves a little in the frame, so the goals will change slowly, and the motion control nn will never hits its vel limits, becaue the robot has inertia. But if a face comes into frame, the robot will try to focus on that as quickly as posible, i.e. the goal pose is far from the present pose. Here, the vel limit input will kick in. I guess I have just reasoned myself into a sense of security that this crontrol scheme will work fine. 
+
+
 **2019-02-03 00:15 UTC+1 @Markmandsgade**
 reinstalled dynamixel_sdk using this link http://emanual.robotis.com/docs/en/software/dynamixel/dynamixel_sdk/library_setup/python_linux/. Now it imports as "import dynamixel_sdk" unlike before where there was an import error on "import dxl_sdk".  I don't understand how it used to work, and I hope it still works now.
 
