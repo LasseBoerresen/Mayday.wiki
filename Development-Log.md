@@ -1,3 +1,9 @@
+**2019-02-23 11:00 UTC+1 @b&w**
+I want to get to the point where I can connect to the robot, get and set values. Then I "just" need to make the nn find actual usable values. 
+
+I finished, though without testing, the mapping of input and output to nn. Now I need to actually do the nn.  
+
+
 **2019-02-15 23:45 UTC+1 @Markmandsgade**
 Had a very productive day. Worked on mapping input and outputs from dynamixels to nn. Finished DxlController class. Still in progress using that class for feeding nn. 
 
