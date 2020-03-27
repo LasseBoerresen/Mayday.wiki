@@ -1,3 +1,6 @@
+**2019-03-27 02:00 UTC+1 @home**
+possible alternative for learning movements usin openAIgym: https://github.com/nicrusso7/rex-gym
+
 **2019-02-23 11:00 UTC+1 @b&w**
 I want to get to the point where I can connect to the robot, get and set values. Then I "just" need to make the nn find actual usable values. 
 
