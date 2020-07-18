@@ -1,4 +1,4 @@
-**2019-04-13 14:00 UTC+1 @home** 
+**2020-04-13 14:00 UTC+1 @home** 
 I am feeling overwhelmed by the complexity of this project. I want to scale back. I realised that I need access to an accelerometer in order to learn body movements on the physical robot, because it needs to know its orientation in order to figure out which of its legs are lowest. I do have the raspebery pi sensehat. But to use that, I need to couple up the motor driver to the RPI and then steam movements to the learning computer over wifi or something. I guess, I could simply see the sensehat and the motors as separate sensors, and send both to my laptop using usb cables, or wifi. It should easily be fast enough for slow control. But I could also focus on learning in simulation, and just move in a simple way in reality for now. Then, at some point, try to tune simulated movements to real movements. Like DRL(drone racing league) where they gave the real machines the same commands as the simulated ones and compared the actual movements. I know it is way too complicated for me. But a boy can dream.   Remember, I only want to learn body orientation and position, I am not attempting to walk. 
 
 But where to start? Do I really need inverse kinematics? Like, use moveit? that is quite complicated. But it would give me body pose. I could start by hardcoding body trainsitions. Like from sitting, to standing to... But this would be tedious, and not scale to what I want, which is smooth movements.  I kindof still want to try to use a nn to learn the leg movements It should be possible. At least for standing still. For now. And I am developing my ML skills all the long. But I would probably get a cooler robot pet faster if I did inverse kinematics and 'just' followed the moveit! wizard. But what I want is code that learns. I just want to start with body pose movements. The legs should do the same for +-z. For pitch, it is simply a mirroring. It should not be hard to learn. But I need to make the whole learning setup. I could do the hardware only version, but I doubt it would learn much. With simulation, I could make a baseline, then finetune on hardware. A big problem is collision. How do I know if somthing has collided? Simply from torque? I guess, a sudden torque spike would indicate an impossible movement. It could work. But in simulation I could learn a basic collision map because rviz or gazebo tells me what parts are colliding. Then it would mainly need fine tuning in the real world. 
@@ -6,16 +6,16 @@ But where to start? Do I really need inverse kinematics? Like, use moveit? that 
 It would also be nice to work towards a self contained robot. With rpi and battery. Then it could be turned up, wakeup and standup ready and with random movement. It could be remote controlled through ros on the wifi. 
 
 
-**2019-03-27 02:00 UTC+1 @home**
+**2020-03-27 02:00 UTC+1 @home**
 possible alternative for learning movements usin openAIgym: https://github.com/nicrusso7/rex-gym
 
-**2019-02-23 11:00 UTC+1 @b&w**
+**2020-02-23 11:00 UTC+1 @b&w**
 I want to get to the point where I can connect to the robot, get and set values. Then I "just" need to make the nn find actual usable values. 
 
 I finished, though without testing, the mapping of input and output to nn. Now I need to actually do the nn.  
 
 
-**2019-02-15 23:45 UTC+1 @Markmandsgade**
+**2020-02-15 23:45 UTC+1 @Markmandsgade**
 Had a very productive day. Worked on mapping input and outputs from dynamixels to nn. Finished DxlController class. Still in progress using that class for feeding nn. 
 
 I was thinking a lot about how the reinforcement nn should train, in practise. What I arrived at was that is should run through training scenarios with a initial pose and a goal pose, with the loss function optimizing final distance to goal pos, elapsed time, energy spent i.e. integrated torque. To limit the robots speed of movement, i added thorax pos and ori speed limit as inputs. Maybe I should add joint max speeds as well, to limit limb flailing. Or would that follow from thorax limits. I am thinking these limits should be the maximum speeds per scenario.
@@ -23,7 +23,7 @@ I was thinking a lot about how the reinforcement nn should train, in practise. W
 In real life, the robot will receive new goal positions constantly, combing from the global motion control algorithm. I wonder, how does this separation of control impact how the movements will look. An example is that the robot should be able to follow a face with its camera. Probably, most of the time the face only moves a little in the frame, so the goals will change slowly, and the motion control nn will never hits its vel limits, becaue the robot has inertia. But if a face comes into frame, the robot will try to focus on that as quickly as posible, i.e. the goal pose is far from the present pose. Here, the vel limit input will kick in. I guess I have just reasoned myself into a sense of security that this crontrol scheme will work fine. 
 
 
-**2019-02-03 00:15 UTC+1 @Markmandsgade**
+**2020-02-03 00:15 UTC+1 @Markmandsgade**
 reinstalled dynamixel_sdk using this link http://emanual.robotis.com/docs/en/software/dynamixel/dynamixel_sdk/library_setup/python_linux/. Now it imports as "import dynamixel_sdk" unlike before where there was an import error on "import dxl_sdk".  I don't understand how it used to work, and I hope it still works now.
 
 I have created a script "dynamixel publisher" to read periodically from dynamixels and publish to ros. Still neeeds the loop and the publisher part, but it has take all the dynamixel parts from "initiate_legs.py" and cleaned them up and put them all in a one class, dynamixel_controller. 
