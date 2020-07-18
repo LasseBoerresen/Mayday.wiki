@@ -1,4 +1,16 @@
 **2020-04-13 14:00 UTC+1 @home** 
+Formatted my pc and installed ubuntu 20.04 some weeks ago, there are bound to be some snags in the wake of that.
+
+Installed ros2 a few days ago, check install_ros2.sh for steps. It went smoothly
+
+Redownloaded dynamixel-sdk from and installed using this guide: https://emanual.robotis.com/docs/en/software/dynamixel/dynamixel_sdk/library_setup/python_linux/#python-linux
+
+Tested the dynamixel-sdk/python/tests/read_write.py on mayday and the leg moved. So there is potential for getting things to work.
+
+At home with my parents, I restarted completely in a TDD manner, but now I think it is probably better just begin testing what I already have. Starting from scratch is also a loooong process.
+
+
+**2020-04-13 14:00 UTC+1 @home** 
 I am feeling overwhelmed by the complexity of this project. I want to scale back. I realised that I need access to an accelerometer in order to learn body movements on the physical robot, because it needs to know its orientation in order to figure out which of its legs are lowest. I do have the raspebery pi sensehat. But to use that, I need to couple up the motor driver to the RPI and then steam movements to the learning computer over wifi or something. I guess, I could simply see the sensehat and the motors as separate sensors, and send both to my laptop using usb cables, or wifi. It should easily be fast enough for slow control. But I could also focus on learning in simulation, and just move in a simple way in reality for now. Then, at some point, try to tune simulated movements to real movements. Like DRL(drone racing league) where they gave the real machines the same commands as the simulated ones and compared the actual movements. I know it is way too complicated for me. But a boy can dream.   Remember, I only want to learn body orientation and position, I am not attempting to walk. 
 
 But where to start? Do I really need inverse kinematics? Like, use moveit? that is quite complicated. But it would give me body pose. I could start by hardcoding body trainsitions. Like from sitting, to standing to... But this would be tedious, and not scale to what I want, which is smooth movements.  I kindof still want to try to use a nn to learn the leg movements It should be possible. At least for standing still. For now. And I am developing my ML skills all the long. But I would probably get a cooler robot pet faster if I did inverse kinematics and 'just' followed the moveit! wizard. But what I want is code that learns. I just want to start with body pose movements. The legs should do the same for +-z. For pitch, it is simply a mirroring. It should not be hard to learn. But I need to make the whole learning setup. I could do the hardware only version, but I doubt it would learn much. With simulation, I could make a baseline, then finetune on hardware. A big problem is collision. How do I know if somthing has collided? Simply from torque? I guess, a sudden torque spike would indicate an impossible movement. It could work. But in simulation I could learn a basic collision map because rviz or gazebo tells me what parts are colliding. Then it would mainly need fine tuning in the real world. 
