@@ -1,3 +1,7 @@
+**2020-19-21 21:45 UTC+2 @home**
+Worked on making MaydayRobot constructor from other objects. Takes a list of legs, which has a list or AbstractMotors. But it is very much unfinished. But it feels good :) 
+ 
+
 **2020-07-17 12:30 UTC+2 @home** 
 Formatted my pc and installed ubuntu 20.04 some weeks ago, there are bound to be some snags in the wake of that.
 
