@@ -1,3 +1,9 @@
+**2020-19-27 14:18 UTC+1 @work**
+Got starting procedure to work yesterday. Very satisfying, but I want more. I want to manipulate the body posture. With a joystick.
+
+Today, I looked at buying screws (again). See bucket screendump in evernote. I did not order yet because I want to go home to triple check the dynamixel body plastic screws.
+
+
 **2020-19-21 21:45 UTC+2 @home**
 Worked on making MaydayRobot constructor from other objects. Takes a list of legs, which has a list or AbstractMotors. But it is very much unfinished. But it feels good :) 
  
