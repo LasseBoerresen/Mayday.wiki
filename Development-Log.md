@@ -108,6 +108,30 @@ M2 thread.
 
 Buy small washers too.
 
+**Original screws**<br/>
+Horn screw<br/>
+head: 3.3<br/>
+thread: 2<br/>
+length: 5<br/>
+
+
+Horn center screw<br/>
+head: 5+<br/>
+thread: 3-<br/>
+length: 5<br/>
+
+
+Body screw:<br/>
+head:4.2<br/>
+thread:2.5<br/>
+length: 5<br/>
+
+
+Body Corner screw:<br/>
+Head: 4.2<br/>
+Thread: 2.5<br/>
+length: 12<br/>
+
 
 **2019-11-28 14:30 UTC+1 @Nordhavn**
 I was researching how to wirelessly charge mayday from her nest. However, with raspberry pi 4 drawing 3w in idle mode, and standard wireless chargers maximum outputting 5w (info on rpi power consumption: https://www.tomshardware.com/reviews/raspberry-pi-4-b,6193.html), it would probably not work. I could try, maybe 5w can overcome 3w. If so, I would buy this from MicroElectronika (https://www.mikroe.com/qi-receiver-click). This article very well reviews a wurth 15w development kit, but it costs 1200+ dkk. https://www.element14.com/community/roadTestReviews/2558/l/wireless-power-design-kit-medium-power-review
