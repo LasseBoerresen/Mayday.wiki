@@ -89,21 +89,24 @@ I really want to put touch sensor on her back. But maybe accelerometer or the mi
 **2019-11-28 22:00 UTC+1 @Markmandsgade**
 Screws for Mayday:
 
-dynamixel faces: 
-8 * 2 motors * 6 legs = 96 + extra 10 = 106
-max 4mm deep.4 mm holes through plastic. 4mm holes in dynamixel. Must be counter sunk. substract head height. = 8mm overall
-Special thread, for plastic
-2.5 thread
+**dynamixel faces:** <br/>
+8 * 2 motors * 6 legs = 96 + extra 10 = 106 <br/>
+max 4mm deep.4 mm holes through plastic. 4mm holes in dynamixel. Must be counter sunk. substract head height. = 8mm overall<br/>
+Special thread, for plastic<br/>
+M2.5 thread<br/>
 
-body to dynamixel:
-4 * 1 motors *6 legs = 24 + extra = 34
-12mm hole in dynamixel. same as above but 10(to 12) mm plastic hole = 24 mm.
-m2.5
+**body to dynamixel:**<br/>
+4 * 1 motors *6 legs = 24 + extra = 34<br/>
+12mm hole in dynamixel. same as above but 10(to 12) mm plastic hole = 24 mm.<br/>
+M2.5 thread<br/>
 
-dynamixel servo head:
-8 * 3 motors * 6 legs = 144 + extre 10 = 154
-2mm wide. 3.5 thread length max. 4mm outside screw hole. total 7.5 overall. 7 is better. 
+**dynamixel servo head:**<br/>
+8 * 3 motors * 6 legs = 144 + extre 10 = 154<br/>
+3.5mm length max. 4mm outside screw hole. total 7.5 overall. 7 is better. <br/>
+M2 thread. 
 
+
+Buy small washers too.
 
 
 **2019-11-28 14:30 UTC+1 @Nordhavn**
