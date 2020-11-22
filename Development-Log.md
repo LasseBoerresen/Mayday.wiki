@@ -1,10 +1,19 @@
-**2020-19-27 14:18 UTC+1 @work**
+**2020-11-22 14:14 UTC+1 @home** 
+Cable Management
+
+I figured out that I can srink wrap the wire between coxa and femur dynamixl and put it back into the channle into the thorax, getting it out of the way. Some of them are crossed over though, so I need to fix that. It would also be simpler if the chennel was exactyly at the split line, so it could be filled with one half off.
+
+I also figured out that on the femur, using the through hold cable management of the dynamixel removes tension, and wrapping the cable once aroung the femur keeps it nice and neat on the inside of the femur.
+
+There is an issue with the femur, given that the idler on the cable side takes the main amount of pressure from mounting it, because it is not flag. Really, it should have a stand-off ring.  
+
+**2020-09-27 14:18 UTC+1 @work**
 Got starting procedure to work yesterday. Very satisfying, but I want more. I want to manipulate the body posture. With a joystick.
 
 Today, I looked at buying screws (again). See bucket screendump in evernote. I did not order yet because I want to go home to triple check the dynamixel body plastic screws.
 
 
-**2020-19-21 21:45 UTC+2 @home**
+**2020-09-21 21:45 UTC+2 @home**
 Worked on making MaydayRobot constructor from other objects. Takes a list of legs, which has a list or AbstractMotors. But it is very much unfinished. But it feels good :) 
  
 
