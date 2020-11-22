@@ -1,5 +1,9 @@
-**2020-11-22 14:14 UTC+1 @home** 
-Cable Management
+**2020-11-22 21:25 UTC+1 @home** Extracted Component Class PortHandler
+I had already started the work of extracting protocol specific function to a separate class, to make testing for the DynamixelAdapter easier and more abstract. This time I continued to tdd read_state, but it does many things at once, so it was a bit difficult. Maybe I should clean it and mock out the functions.
+
+
+
+**2020-11-22 14:14 UTC+1 @home** Cable Management
 
 I figured out that I can srink wrap the wire between coxa and femur dynamixl and put it back into the channle into the thorax, getting it out of the way. Some of them are crossed over though, so I need to fix that. It would also be simpler if the chennel was exactyly at the split line, so it could be filled with one half off.
 
