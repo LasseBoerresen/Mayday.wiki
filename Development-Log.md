@@ -1,4 +1,20 @@
+**2020-11-23 20:30 UTC+1 @home** Transport box padding
+
+Received transport box today. Nice.
+
+It could be efficient to simply 3d print the padding of the box, to perfectly fit Mayday. Four squareish sections should be sufficient. If I print it in semiflex, then it would be self dampening. But how Do I support her from the top? Maybe a folding system. Could also just be in the lid. 
+
+A cool idea is to have her step into the box herself. Like, going to sleep. It should be possible with preprogrammed movements, given neutral starting position. Or with recognizing a fixed size QR code on the front of the box for pre-positioning. It could be cool if she would step in, the turn around and sit down, like a dog in its basket. If the lid was motorized, it could even automatically close. I could install a big battery in the case and wirelessly charge. Or th box could have a cable for a wall plug for charging. 
+
+
+**2020-11-23 00:45 UTC+1 @home** Størrelse til transport kasse 
+
+LxBxH  0.34x0.38x0.11
+Hun er bredere end hun er lang. Plus, der skal være plads til ps4 controller og værktøj. 
+
+
 **2020-11-22 21:25 UTC+1 @home** Extracted Component Class PortHandler
+
 I had already started the work of extracting protocol specific function to a separate class, to make testing for the DynamixelAdapter easier and more abstract. This time I continued to tdd read_state, but it does many things at once, so it was a bit difficult. Maybe I should clean it and mock out the functions.
 
 
