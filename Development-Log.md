@@ -1,3 +1,6 @@
+**2020-11-23 20:30 UTC+1 @home** Transport box padding #2
+The first version of the 1.2mm nozzle print separated at the layers and also buckled on the long flat sides. So, I am printing with 0.6 mm. nozzle instead. I am not that much in a hurry. And I am adding a bit of manual support on the long edges. Maybe, I can even just not print the edges, if I model it correctly...  Also I am thinkint to stand her up a bit, to get more space in the sides. Yes, I loose a bit of space at the bottom, but, I use more of the lid. I also want to mold the thorax bottom and top and put that in the lid, so it is mostly supported on that instead of the joints. Also, I am thinking to just print low hight at bottom and in lid, which should be adequate support. Although I really liked the look of the perfect 100mm flat black padding. Yes, that just looks better. I can save plastic and hassle by just not printing the back edges. Hmm, I could also make the top parts as lids, much like on the Informetics and Dryp logos I made... Then they would be proper boxes. I could just refrain from printing bottoms instead. Just have a bit of a brim.
+
 **2020-11-23 20:30 UTC+1 @home** Transport box padding
 
 Received transport box today. Nice.
