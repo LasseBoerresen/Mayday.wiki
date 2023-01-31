@@ -1,3 +1,10 @@
+**2023-01-30 23:30 UTC+1 @home** Finished mounting new femurs and running tests
+Finally got back to the project. I decided to make the barrier smaller, by always having it on my desk, albeit in a cleaned up state, but with the computer ready. I mounted all the new parts, and they work great. Mayday is much tighter now. But still, the femur being split in two gives less rigidity. But then again, why do I need it? I am not gonna do precision anything. It is just built in compliance. I should really add threadlocker to the servo screws though, they seem to come loose all the time. 
+
+I ran the unittests, and only the end-to-end test failed, something was wrong when receiving the response of a read command. Maybe because I upgraded to python 3.10. Or did I? Anyway, 3.11 is out, I should upgrade again and fix this bug. 
+
+It's good to be back. 
+
 **2021-02-09 23:30 UTC+1 @home** Thinking About Wireless Chargning and Why I Am Doing This Project
 A blocker for me was that I couldn't wirelessly charge with only 5w, but, really, I can if I can go into sleep mode, or turn off. But, I think I researched that raspberrian did not have a low power mode, but it should be possible to figure out, otherwise, with at different SoC, like jetson or edison. Then, I could just go to sleep on the charger, and take my time. 
 
