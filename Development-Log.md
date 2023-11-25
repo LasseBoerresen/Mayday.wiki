@@ -1,3 +1,12 @@
+** 2023-11-25 20:21 UTC+1 @home** Implementing redesigned architecture
+
+I am working on using URDF to model the physical structure of the robot, since it has everything i think I need for a long time. Most of what I want is forward kinematics, knowing where the different links are, in an easily describable way. And I already have that description in urdf.xacro. I have little need to model it in my own code. 
+
+This tutorial on using URDF in python seems like a really good place to start. 
+https://docs.ros.org/en/iron/Tutorials/Intermediate/URDF/Using-URDF-with-Robot-State-Publisher.html
+
+
+
 **2023-01-30 23:30 UTC+1 @home** Finished mounting new femurs and running tests
 Finally got back to the project. I decided to make the barrier smaller, by always having it on my desk, albeit in a cleaned up state, but with the computer ready. I mounted all the new parts, and they work great. Mayday is much tighter now. But still, the femur being split in two gives less rigidity. But then again, why do I need it? I am not gonna do precision anything. It is just built in compliance. I should really add threadlocker to the servo screws though, they seem to come loose all the time. 
 
