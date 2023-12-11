@@ -1,4 +1,14 @@
-** 2023-11-25 20:21 UTC+1 @home** Implementing redesigned architecture
+**2023-12-11 11:12 UTC+1 @work** TDD'ed getting origins of joints
+
+I settled on a Vec3 implementation, which encapsulates use of numpy. 
+I implemented Side and LegPosition, as defining the origin of each leg
+
+
+Here is a quite good and simple introduction to how to use quaternions for rotation in practice
+https://wiki.ros.org/tf2/Tutorials/Quaternions
+
+
+**2023-11-25 20:21 UTC+1 @home** Implementing redesigned architecture
 
 I am working on using URDF to model the physical structure of the robot, since it has everything i think I need for a long time. Most of what I want is forward kinematics, knowing where the different links are, in an easily describable way. And I already have that description in urdf.xacro. I have little need to model it in my own code. 
 
