@@ -1,3 +1,10 @@
+**2024-09-"9 12:51 UTC+2 @Home** Debugging why Tibia motor position is not calculated correctly
+I should have some more unit tests. But also. Why are my current unit tests not working? I guess i mean, I should have some integration tests, proving that the result from the actual motors are actually correct. 
+
+What I test manually, I could also do automatically. 
+
+
+
 **2023-12-11 11:12 UTC+1 @work** TDD'ed getting origins of joints
 
 I settled on a Vec3 implementation, which encapsulates use of numpy. 
