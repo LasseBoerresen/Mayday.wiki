@@ -1,4 +1,10 @@
-**2024-09-"9 12:51 UTC+2 @Home** Debugging why Tibia motor position is not calculated correctly
+**2024-09-29 15:08 UTC+2 @Home** Debugging why Tibia motor position is not calculated correctly
+I should probably reduce the size of the legs. Especially the tibia. It struggles with torque. Also femur could be tighter. But for now it is ok. And, I could build in fail safe, checking for load spikes. This is one of my most frustrating parts of mayday. Could also be a matter of voltage drain, but I dont think so, because it doesn't seem to be problem otherwise.
+
+In general, making mayday more compact, would probably make her more appropriately powered.  
+
+
+**2024-09-29 12:51 UTC+2 @Home** Debugging why Tibia motor position is not calculated correctly
 I should have some more unit tests. But also. Why are my current unit tests not working? I guess i mean, I should have some integration tests, proving that the result from the actual motors are actually correct. 
 
 What I test manually, I could also do automatically. 
