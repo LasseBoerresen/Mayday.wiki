@@ -1,3 +1,10 @@
+**2025-02-04 18:23 UTC+1 @Home** Trying to get back into mayday. I like having a project to work on, when I dont know what to spend my time on... Maybe i do know what to spend it on. I should apply to jobs, or prepare for jobs. I am just a bit lost from being sick with the flu for over a week now. So I grab this project as I have done so many times before. 
+
+Anyway... I need some project of my own, to be experimental and practice what I preach and my ideas about how to tdd and how to build an application. And to practice with machine learning. 
+
+I wonder how well Mayday could learn to move, to start with not walk, but just sway, 
+
+
 **2024-09-29 15:08 UTC+2 @Home** Debugging why Tibia motor position is not calculated correctly
 I should probably reduce the size of the legs. Especially the tibia. It struggles with torque. Also femur could be tighter. But for now it is ok. And, I could build in fail safe, checking for load spikes. This is one of my most frustrating parts of mayday. Could also be a matter of voltage drain, but I dont think so, because it doesn't seem to be problem otherwise.
 
