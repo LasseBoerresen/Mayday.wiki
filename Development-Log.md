@@ -1,3 +1,6 @@
+**2025-10-18 13:05 UTC+2 @Home** Using mayday as practice platform for 3Shape 3d reconstruction
+I could do SLAM. Use a camera and some 3d depth model to slowly build up a world model. around her. And visualize it in a gui. It would force me to interact with everything. Her movements. Make her move to look around. Figure out what she still does not know. To not have more in memory than necessary, but still somehow have an internalized version of it to help align the current view later. We can build up that foundation. TO much more easily align next time. To make sure we. Yes, there is so much I could do. But what can I do this hour, to move towards that? Just start a Maui project which loads an image and displays it? I am also just practicing architecture. All of my ideas. 
+
 **2025-02-04 18:23 UTC+1 @Home** Trying to get back into mayday. I like having a project to work on, when I dont know what to spend my time on... Maybe i do know what to spend it on. I should apply to jobs, or prepare for jobs. I am just a bit lost from being sick with the flu for over a week now. So I grab this project as I have done so many times before. 
 
 Anyway... I need some project of my own, to be experimental and practice what I preach and my ideas about how to tdd and how to build an application. And to practice with machine learning. 
